@@ -178,15 +178,22 @@
     <ol>
       <li>Go to the folder where the file should go.</li>
       <li>Tap <strong>Upload here</strong> (the upload icon in the top bar).</li>
-      <li>Pick a file in the iOS Files picker. It can come from On My iPhone,
-        iCloud Drive, or any other provider that appears in Files.</li>
+      <li>Choose <strong>Files</strong> or <strong>Photos &amp; videos</strong>.
+        Files covers On My iPhone, iCloud Drive, and any other provider that
+        appears in the Files app. Photos &amp; videos opens your photo
+        library.</li>
+      <li>Select one item or several, then confirm. They upload one after
+        another, with progress shown for each.</li>
     </ol>
-    <p>If a file with the same name is already in that folder, you're asked
-      before anything is overwritten. An overwritten file can't be recovered
-      from the phone, so read the prompt carefully.</p>
-    <p class="warn">To upload a photo, use the Photos share sheet's <strong>Save
-      to Files</strong> option first, then pick it from Files. Uploads go one file
-      at a time. To move a whole folder, zip it in Files (long-press the folder,
+    <p>Photos and videos go up as full-quality originals, not compressed
+      copies. iOS doesn't pass on their original file names, so they're named by
+      date and time, for example <code>photo-20261124-114207-1.heic</code>.</p>
+    <p>If any of the names are already in that folder, you're asked once,
+      with the clashing files listed, before anything is overwritten. An
+      overwritten file can't be recovered from the phone, so read the prompt
+      carefully.</p>
+    <p class="warn">Multiple selection and the photo library need Malvek 1.0.5
+      or later. To move a whole folder, zip it in Files (long-press the folder,
       then <strong>Compress</strong>) and unzip it on the server with
       <code>unzip</code>.</p>
 
@@ -225,6 +232,7 @@
 
     <div class="cta">
       <a class="primary" href="https://apps.apple.com/app/id6795195137">Get Malvek on the App Store</a>
+      <a href="ssh-key-iphone.html">SSH key guide</a>
       <a href="ssh-raspberry-pi-iphone.html">Raspberry Pi guide</a>
       <a href="termius-alternative.html">vs. Termius &amp; Blink</a>
     </div>
