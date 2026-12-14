@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to SSH into a Mac from your iPhone | Malvek</title>
+<meta name="description" content="Turn on Remote Login on a Mac, connect to its terminal from your iPhone, switch to an SSH key, browse files over SFTP, and reach it away from home.">
+<!-- seo:begin -->
+<link rel="canonical" href="https://malvekconnect.com/ssh-into-mac-from-iphone.html">
+<meta name="apple-itunes-app" content="app-id=6795195137">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Malvek">
+<meta property="og:title" content="How to SSH into a Mac from your iPhone | Malvek">
+<meta property="og:description" content="Turn on Remote Login on a Mac, connect to its terminal from your iPhone, switch to an SSH key, browse files over SFTP, and reach it away from home.">
+<meta property="og:url" content="https://malvekconnect.com/ssh-into-mac-from-iphone.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How to SSH into a Mac from your iPhone | Malvek">
+<meta name="twitter:description" content="Turn on Remote Login on a Mac, connect to its terminal from your iPhone, switch to an SSH key, browse files over SFTP, and reach it away from home.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Malvek",
+      "item": "https://malvekconnect.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "SSH into a Mac from iPhone",
+      "item": "https://malvekconnect.com/ssh-into-mac-from-iphone.html"
+    }
+  ]
+}
+</script>
+<!-- seo:end -->
+<style>
+  :root {
+    --bg: #f4f9f4;
+    --fg: #0f1a14;
+    --muted: #4a5a51;
+    --accent: #2fbf71;
+    --card: #ffffff;
+    --border: #dbe6df;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1a14;
+      --fg: #eef5f0;
+      --muted: #a9bdb1;
+      --accent: #3fd684;
+      --card: #16241c;
+      --border: #24352b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 24px 96px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 28px;
+  }
+  .glyph {
+    width: 20px; height: 20px;
+    border-radius: 6px;
+    background: linear-gradient(160deg, #0f1a14, #1c2e22);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    font: 700 12px/1 monospace;
+  }
+  h1 {
+    font-size: 40px;
+    line-height: 1.15;
+    margin: 0 0 16px;
+    letter-spacing: -0.02em;
+  }
+  p.lead {
+    font-size: 18px;
+    color: var(--muted);
+    margin: 0 0 40px;
+    max-width: 52ch;
+  }
+  .features {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 48px;
+  }
+  .feature {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .feature h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+  }
+  .feature p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 56px;
+  }
+  .cta a {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border: 1px solid var(--border);
+    color: var(--fg);
+  }
+  .cta a.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #06130c;
+  }
+  footer {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    color: var(--muted);
+    font-size: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-between;
+  }
+  footer a { color: inherit; }
+</style>
+<style>
+  table { width:100%; border-collapse:collapse; margin:8px 0 40px; font-size:14px; }
+  th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:13px; }
+  h2 { font-size:20px; margin:40px 0 12px; }
+  .note { color:var(--muted); font-size:13px; }
+  a { color:var(--fg); }
+</style>
+<style>
+  pre { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:13px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.92em; }
+  ol li, ul li { margin-bottom:8px; }
+  .warn { border-left:3px solid var(--accent); padding:4px 0 4px 14px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="badge" href="index.html" style="text-decoration:none"><span class="glyph">&gt;_</span> Malvek</a>
+    <h1>How to SSH into a Mac from your iPhone</h1>
+    <p class="lead">
+      Turn on Remote Login on the Mac, connect from your phone, switch to
+      key-based login, and get at its files and dev servers. About ten
+      minutes on your home network.
+    </p>
+
+    <h2>1. Turn on Remote Login on the Mac</h2>
+    <p>macOS ships with an SSH server, but it is off until you enable it.
+      Apple calls the setting Remote Login.</p>
+    <ol>
+      <li>Open <strong>System Settings → General → Sharing</strong>.</li>
+      <li>Turn on <strong>Remote Login</strong>.</li>
+      <li>Click the <strong>ⓘ</strong> button next to it. Under
+        <strong>Allow access for</strong>, choose <strong>Only these
+        users</strong> and add just the account you plan to log in with.
+        There is no reason to leave it open to every account on the Mac.</li>
+    </ol>
+    <p>If you prefer the command line, this does the same thing:</p>
+<pre><code>sudo systemsetup -setremotelogin on</code></pre>
+    <p class="note">On recent macOS versions that command is refused unless
+      your terminal app has Full Disk Access (<em>System Settings → Privacy
+      &amp; Security → Full Disk Access</em>). The switch in System Settings
+      has no such requirement. <code>sudo systemsetup -getremotelogin</code>
+      shows the current state.</p>
+    <p>Now collect the three things the phone needs. In Terminal on the
+      Mac:</p>
+<pre><code>whoami
+ipconfig getifaddr en0
+scutil --get LocalHostName</code></pre>
+    <ul>
+      <li><code>whoami</code> prints your short username, which is what SSH
+        wants. It is not your full name or your Apple Account email.</li>
+      <li><code>ipconfig getifaddr en0</code> prints the Mac's address on
+        your network, something like <code>192.168.1.42</code>. If it prints
+        nothing, try <code>en1</code>, or look under <em>System Settings →
+        Network</em>.</li>
+      <li><code>scutil --get LocalHostName</code> prints the Mac's local
+        name. Add <code>.local</code> to it, for example
+        <code>toms-mac-mini.local</code>. The same name is shown at the
+        bottom of the Sharing settings.</li>
+    </ul>
+    <p>Your iPhone needs to be on the same network as the Mac for now.
+      Reaching it from elsewhere is covered in step 6.</p>
+
+    <h2>2. Connect from your iPhone</h2>
+    <p>This guide uses <a href="index.html">Malvek</a>, a free SSH and SFTP
+      app for iPhone, but the steps are similar in any SSH client.</p>
+    <ol>
+      <li>Open the <strong>Hosts</strong> tab and tap <strong>+</strong>.</li>
+      <li>Give it a label (say, <em>Mac</em>), enter the IP address from
+        step 1 as the <strong>Hostname</strong>, leave <strong>Port</strong>
+        at 22, and enter your <strong>Username</strong>.</li>
+      <li>Choose <strong>Password</strong>, enter your Mac login password,
+        and tap <strong>Save</strong>.</li>
+      <li>Tap the host to open a terminal. The first time you connect to
+        something on your own network, iOS asks whether the app may access
+        devices on your local network. Allow it, or the connection can't be
+        made.</li>
+      <li>Malvek then shows the Mac's host key fingerprint and asks whether
+        to trust it, the same check the <code>ssh</code> command makes.
+        Tap <strong>Trust &amp; continue</strong>. If that fingerprint ever
+        changes later, you'll get a red warning.</li>
+    </ol>
+    <p class="note">The IP address is the surer choice for the hostname. The
+      <code>.local</code> name is worth trying instead, because it keeps
+      working when your router hands the Mac a new address. If it doesn't
+      connect, go back to the IP and set a DHCP reservation for the Mac on
+      your router.</p>
+    <p>You land in the same zsh shell you get in Terminal on the Mac. The key
+      bar above the keyboard has the keys the iOS keyboard lacks: esc, tab,
+      arrows, and Ctrl combinations such as ^C.</p>
+
+    <h2>3. Switch to key-based login</h2>
+    <p>Passwords work, but a key is both safer and quicker, since you never
+      type anything. It also means your Mac login password is no longer
+      what protects SSH.</p>
+    <ol>
+      <li>Open the <strong>Keys</strong> tab, tap <strong>Generate key</strong>,
+        and name it. Malvek creates an Ed25519 key on the phone. The private
+        half stays in the iOS Keychain.</li>
+      <li>Tap the new key and tap <strong>Copy</strong> to copy its public
+        key.</li>
+      <li>In your Mac terminal session, add it to the authorized keys. Type
+        the command, and use the paste button on the key bar to drop the
+        copied key between the quotes:</li>
+    </ol>
+<pre><code>mkdir -p ~/.ssh &amp;&amp; chmod 700 ~/.ssh
+echo 'PASTE-PUBLIC-KEY-HERE' &gt;&gt; ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys</code></pre>
+    <ol start="4">
+      <li>Back on the <strong>Hosts</strong> tab, edit the Mac, choose
+        <strong>Private key</strong>, tap <strong>Saved key</strong>, pick the
+        key you generated, and tap <strong>Save</strong>.</li>
+      <li>Disconnect and connect again. You should get straight in with no
+        password prompt.</li>
+    </ol>
+    <p class="note">The public key is one line of plain text, so you can
+      also tap <strong>Share</strong>, AirDrop it to the Mac, and append it
+      to <code>~/.ssh/authorized_keys</code> there. The
+      <a href="ssh-key-iphone.html">SSH key guide</a> covers importing a key
+      you already have, and what to do if you lose the phone.</p>
+    <p class="warn">Optional hardening: once key login works, you can turn
+      off password logins over SSH. On macOS that takes two settings. Create
+      a file such as <code>/etc/ssh/sshd_config.d/200-no-passwords.conf</code>
+      (with <code>sudo nano</code>) containing
+      <code>PasswordAuthentication no</code> and
+      <code>KbdInteractiveAuthentication no</code> on separate lines. New
+      connections pick it up. Test that your key works <em>first</em>. If
+      you do get locked out, you can still fix it at the Mac's own
+      keyboard.</p>
+
+    <h2>4. Useful things to do once you're in</h2>
+    <table>
+      <tr><th>Command</th><th>What it does</th></tr>
+      <tr><td><code>caffeinate -i make build</code></td><td>Runs a command and keeps the Mac from idle-sleeping until it finishes. Put <code>caffeinate -i</code> in front of any long job.</td></tr>
+      <tr><td><code>pmset -g</code></td><td>Shows the Mac's sleep settings. <code>pmset -g assertions</code> shows what is keeping it awake right now.</td></tr>
+      <tr><td><code>open -a Safari https://example.com</code></td><td>Opens an app, file or URL on the Mac's own screen. It needs someone to be logged in at the Mac. <code>open .</code> opens the current folder in Finder.</td></tr>
+      <tr><td><code>brew update &amp;&amp; brew upgrade</code></td><td>Updates Homebrew packages, if you use Homebrew.</td></tr>
+      <tr><td><code>tmux new -A -s main</code></td><td>Starts a tmux session, or reattaches to it. Install it with <code>brew install tmux</code>.</td></tr>
+    </table>
+    <p>tmux matters more on a phone than on a laptop. iOS suspends apps soon
+      after you switch away from them, and the SSH connection drops with it.
+      Anything running inside tmux carries on, and the same command puts you
+      back where you were when you reconnect.</p>
+    <p>Commands you run often can be saved on the <strong>Scripts</strong>
+      tab and inserted from the terminal's top bar.</p>
+    <p class="note">If <code>ls ~/Documents</code> or <code>~/Desktop</code>
+      answers &ldquo;Operation not permitted&rdquo;, that is macOS privacy
+      protection, not a broken login. On the Mac, click the
+      <strong>ⓘ</strong> next to Remote Login and turn on <strong>Allow full
+      disk access for remote users</strong>. Decide whether you want that:
+      it applies to everyone who can log in over SSH.</p>
+
+    <h2>5. Browse files and reach a dev server</h2>
+    <p>Long-press the host and choose <strong>Browse files</strong>. You can
+      move around the Mac's file system, see Unix permissions, and upload or
+      download files without leaving the app. SFTP is part of Remote Login,
+      so there's nothing extra to turn on. The same privacy rule applies to
+      Documents, Desktop and Downloads as in the terminal. The
+      <a href="sftp-iphone-transfer-files.html">file transfer guide</a>
+      covers uploads, downloads and saving to the Files app.</p>
+    <p>If you run a dev server on the Mac, for example a site on
+      <code>localhost:3000</code>, you can open it on the phone without
+      exposing it to the network. With the terminal open, tap
+      <strong>•••</strong>, choose <strong>Port forwarding</strong>, tap
+      <strong>Add forward</strong>, and set <strong>Local port</strong>
+      <code>3000</code>, <strong>Remote host</strong> <code>localhost</code>,
+      <strong>Remote port</strong> <code>3000</code>. Then tap the
+      <strong>open in browser</strong> icon on the row. The forward runs
+      while the session is connected and Malvek is on screen. The
+      <a href="ssh-port-forwarding-iphone.html">port forwarding guide</a>
+      has the details and the limits iOS puts on it.</p>
+
+    <h2>6. Reaching the Mac away from home</h2>
+    <p>Everything above works on your home network. From a café or over
+      mobile data, the Mac's <code>192.168.x.x</code> address and its
+      <code>.local</code> name mean nothing, and Malvek has no relay server
+      to bridge the gap. You have to provide the route yourself.</p>
+    <p class="warn">Don't forward port 22 from your router to the Mac. An
+      SSH server on a public address is found by scanners within hours and
+      then gets password guesses around the clock, against the same account
+      and password you use to unlock the Mac.</p>
+    <p>The safe route is a private VPN between the phone and the Mac:</p>
+    <ul>
+      <li><strong>A mesh VPN such as Tailscale.</strong> Install it on the
+        Mac and the iPhone and sign both in to the same account. The Mac
+        gets a private address (Tailscale's start with <code>100.</code>)
+        that works from anywhere. In Malvek, add a second host with that
+        address as the <strong>Hostname</strong>, or edit the existing one.
+        Nothing is opened on your router. It does mean an account with a
+        third party, which Malvek itself never asks for.</li>
+      <li><strong>WireGuard on your own router or home server.</strong> No
+        third party, more setup. Once the phone's WireGuard tunnel is up,
+        the Mac's normal home address works as if you were on the
+        Wi-Fi.</li>
+    </ul>
+    <p>Either way the VPN app has to be connected on the phone before you
+      open the host. The host key fingerprint is asked for again when the
+      address is new to Malvek. It should match the one you saw at home.</p>
+
+    <h2>7. The Mac going to sleep</h2>
+    <p>A sleeping Mac does not answer SSH, and no app on the phone can
+      change that. This is the most common reason a Mac that worked
+      yesterday times out today.</p>
+    <ul>
+      <li><strong>Desktop Macs:</strong> in <em>System Settings → Energy</em>,
+        turn on <strong>Prevent automatic sleeping when the display is
+        off</strong>. The display can still sleep; the Mac stays
+        reachable.</li>
+      <li><strong>MacBooks:</strong> in <em>System Settings → Battery →
+        Options</em>, turn on <strong>Prevent automatic sleeping on power
+        adapter when the display is off</strong>. It only applies while
+        plugged in. With the lid closed, a MacBook sleeps unless it is on
+        power with an external display attached.</li>
+      <li><strong>From the command line:</strong>
+        <code>sudo pmset -c sleep 0</code> sets the same thing for when the
+        Mac is on mains power.</li>
+      <li><strong>Wake for network access</strong>, in the same settings,
+        can wake some Macs for an incoming connection. It depends on the
+        hardware and the network, so don't rely on it for a Mac you need to
+        reach.</li>
+    </ul>
+    <p>Once you are connected, macOS by default holds off idle sleep while
+      an SSH session is active (<code>ttyskeepawake</code> in
+      <code>pmset -g</code>). When you disconnect, the usual timer starts
+      again, which is where <code>caffeinate</code> and tmux from step 4
+      come in.</p>
+
+    <h2>Troubleshooting</h2>
+    <ul>
+      <li><strong>"Connection refused":</strong> Remote Login is off. Repeat step 1.</li>
+      <li><strong>Timeout:</strong> the Mac is asleep, the phone is on a
+        different network (mobile data, a guest Wi-Fi), the address
+        changed, or iOS local network access was declined for the app.
+        Check <em>Settings → Privacy &amp; Security → Local Network</em> on
+        the iPhone.</li>
+      <li><strong>Password rejected:</strong> use the short username from
+        <code>whoami</code>, and check that account is in the Remote Login
+        <strong>Only these users</strong> list.</li>
+      <li><strong>"Permission denied (publickey)":</strong> check that
+        <code>~/.ssh</code> is <code>700</code>, that <code>authorized_keys</code>
+        is <code>600</code>, and that the whole key ended up on one line.</li>
+    </ul>
+
+    <div class="cta">
+      <a class="primary" href="https://apps.apple.com/app/id6795195137">Get Malvek on the App Store</a>
+      <a href="ssh-key-iphone.html">SSH key guide</a>
+      <a href="sftp-iphone-transfer-files.html">File transfer guide</a>
+    </div>
+
+    <footer>
+      <span>Malvek: free for 3 hosts, then $14.99 once</span>
+      <span><a href="privacy.html">Privacy Policy</a> &middot; <a href="support.html">Support</a></span>
+    </footer>
+  </div>
+</body>
+</html>

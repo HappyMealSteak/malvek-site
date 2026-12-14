@@ -3,8 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Malvek — Support</title>
-<meta name="description" content="Support for Malvek, the one-time-purchase SSH and SFTP client for iPhone.">
+<title>Malvek support: help and FAQ for the iPhone SSH client</title>
+<meta name="description" content="Get help with Malvek, the SSH and SFTP client for iPhone: the key bar, host key prompts, cipher errors, lost keys and what the one-time purchase unlocks.">
+<!-- seo:begin -->
+<link rel="canonical" href="https://malvekconnect.com/support.html">
+<meta name="apple-itunes-app" content="app-id=6795195137">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Malvek">
+<meta property="og:title" content="Malvek support: help and FAQ for the iPhone SSH client">
+<meta property="og:description" content="Get help with Malvek, the SSH and SFTP client for iPhone: the key bar, host key prompts, cipher errors, lost keys and what the one-time purchase unlocks.">
+<meta property="og:url" content="https://malvekconnect.com/support.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Malvek support: help and FAQ for the iPhone SSH client">
+<meta name="twitter:description" content="Get help with Malvek, the SSH and SFTP client for iPhone: the key bar, host key prompts, cipher errors, lost keys and what the one-time purchase unlocks.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Malvek",
+      "item": "https://malvekconnect.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Support",
+      "item": "https://malvekconnect.com/support.html"
+    }
+  ]
+}
+</script>
+<!-- seo:end -->
 <style>
   :root {
     --bg: #f4f9f4;
@@ -87,7 +120,7 @@
   <div class="wrap">
     <a class="back" href="index.html">&larr; Malvek</a>
     <h1>Support</h1>
-    <p class="updated">Malvek for iPhone</p>
+    <p class="updated">Malvek for iPhone and iPad &middot; covers version 1.0.8</p>
 
     <div class="summary">
       <p><strong>Email <a href="mailto:support@malvekconnect.com">support@malvekconnect.com</a></strong>
@@ -96,7 +129,113 @@
     </div>
 
     <h2>Before you write in</h2>
-    <p>A few things come up often enough to answer here.</p>
+    <p>A few things come up often enough to answer here. For step-by-step
+      setup there are guides for
+      <a href="ssh-key-iphone.html">SSH keys</a>,
+      <a href="sftp-iphone-transfer-files.html">file transfer over SFTP</a>,
+      <a href="ssh-port-forwarding-iphone.html">port forwarding</a> and
+      <a href="ssh-raspberry-pi-iphone.html">connecting to a Raspberry Pi</a>.</p>
+
+    <h2>"Connection failed": what the message means</h2>
+    <p>When a connection fails, Malvek prints <code>Connection failed:</code>
+      and the reason in the terminal.</p>
+    <ul>
+      <li><strong>"Connection refused by host:port"</strong>: the machine
+        answered, but nothing is listening on that port. Check that the SSH
+        server is running and that the port in the host's settings is right
+        (22 unless you changed it).</li>
+      <li><strong>"Connection to host:port timed out"</strong>: nothing
+        answered within 15 seconds. The machine is off, the address is wrong,
+        a firewall is dropping the connection, or the server is on a private
+        network your phone is not on (home Wi-Fi, a VPN).</li>
+      <li><strong>"Could not resolve hostname"</strong>: the name does not
+        exist as typed. Check for typos, or use the IP address.</li>
+      <li><strong>"Could not reach host:port"</strong>: there is no route to
+        that address from the network the phone is on.</li>
+      <li><strong>"This device has no network connection"</strong>: the phone
+        is offline. Check Wi-Fi or cellular data.</li>
+      <li><strong>"Authentication failed. Check the username, password, or
+        key."</strong>: the server was reached and turned the sign-in down.
+        Usernames are case-sensitive. For a key, the public half has to be in
+        <code>~/.ssh/authorized_keys</code> for that user on the server; the
+        <a href="ssh-key-iphone.html">SSH key guide</a> covers this. A wrong
+        verification code ends up here too.</li>
+      <li><strong>"Connection rejected: the host key was not trusted."</strong>:
+        you tapped <strong>Cancel</strong> on the host key prompt. See the
+        next two questions.</li>
+    </ul>
+
+    <h2>I fixed the host's settings, but it still shows the old error</h2>
+    <p>In 1.0.8, opening a host again after a failed connection shows the
+      previous attempt rather than starting a new one. Tap the reconnect
+      arrow at the top right of the terminal screen. It appears whenever the
+      status reads <strong>Error</strong> or <strong>Closed</strong>, and it
+      connects with the host's current settings.</p>
+
+    <h2>It asks me to verify a host key</h2>
+    <p>That is deliberate, and it is the same thing the <code>ssh</code> command
+      does the first time you connect to a machine. Under
+      <strong>Verify host identity</strong> Malvek shows the server's
+      fingerprint; tap <strong>Trust &amp; continue</strong> and it is
+      remembered for that host.</p>
+
+    <h2>"Host key has changed!"</h2>
+    <p>The server is presenting a different key from the one you trusted
+      before. That is expected if you reinstalled or rebuilt the server, or
+      the address now belongs to a different machine. If you did not expect
+      it, tap <strong>Cancel</strong> and find out why first, because a
+      changed key can also mean the connection is being intercepted.</p>
+    <p>If the change is legitimate, tap <strong>Trust anyway</strong>. You can
+      also clear the remembered key beforehand: edit the host, open the menu
+      at the top right and choose <strong>Forget host key</strong>.</p>
+
+    <h2>"Sign in to &hellip;" asks for a verification code</h2>
+    <p>The server asked a question during sign-in, most often for a two-factor
+      code (Google Authenticator, Duo and similar), and Malvek is passing it
+      on. The wording of the field, such as <em>Verification code</em>, comes
+      from the server. Type the answer and tap <strong>Continue</strong>. You
+      have about two minutes before the attempt times out.</p>
+    <p>Codes are never saved; you will be asked on every connection, which is
+      how two-factor is meant to work. If the host has a saved password and
+      the server asks for it this way, Malvek sends it for you once. If the
+      server then asks again, the password was not accepted and you are
+      prompted to type it. This works for hosts that sign in with a key as
+      well as with a password.</p>
+
+    <h2>How do I set up port forwarding?</h2>
+    <p>Connect to the host, tap the <strong>&bull;&bull;&bull;</strong> button
+      at the top of the terminal and choose <strong>Port forwarding</strong>,
+      then <strong>Add forward</strong>. Enter a <strong>Local port</strong>
+      (1024 or higher), the <strong>Remote host</strong> as the server sees it
+      (<code>localhost</code> is the server itself) and the
+      <strong>Remote port</strong>. When the row reads
+      <em>Listening on 127.0.0.1:8080</em>, tap the browser icon on the row
+      to open the page inside Malvek. Forwards are saved with the host and
+      start again each time you connect. Port forwarding is free. The
+      <a href="ssh-port-forwarding-iphone.html">port forwarding guide</a> has
+      worked examples.</p>
+    <ul>
+      <li><strong>"Port 8080 is already in use on this device."</strong>
+        Another forward or app holds that local port. Pick a different
+        one.</li>
+      <li><strong>"Port 80 is reserved. Use 1024 or higher."</strong> This
+        applies to the local port only; the remote port can still be 80 or
+        443.</li>
+      <li><strong>"The server could not reach host:port."</strong> The SSH
+        connection is fine, but nothing answered at the destination, or the
+        server does not allow forwarding (<code>AllowTcpForwarding no</code>
+        in its <code>sshd_config</code>).</li>
+    </ul>
+
+    <h2>My port forward stops when I leave the app</h2>
+    <p>That is iOS, not a setting. A forward runs while the session is
+      connected and Malvek is on screen; iOS suspends apps shortly after you
+      switch away, and a suspended app cannot carry traffic. This is why the
+      browser icon opens the page inside Malvek rather than in Safari. Using
+      a forward from another app works on an iPad with both apps side by side
+      in Split View; on an iPhone it is likely to pause once the other app
+      takes the screen. When you come back, tap the reconnect arrow if the
+      session has dropped, and the forwards start again with it.</p>
 
     <h2>The keyboard has no Ctrl, Esc, or arrow keys</h2>
     <p>It does &mdash; iOS's own keyboard doesn't provide them, so Malvek adds
@@ -105,29 +244,36 @@
       are all there; scroll the row sideways for the rest. Tap
       <code>ctrl</code> and then a letter to send any other control code.</p>
 
-    <h2>It asks me to verify a host key</h2>
-    <p>That is deliberate, and it is the same thing the <code>ssh</code> command
-      does the first time you connect to a machine. Malvek shows the server's
-      fingerprint and remembers it. If that fingerprint ever changes you will
-      get a red warning, because a changed key can mean the connection is being
-      intercepted.</p>
-
     <h2>"Could not agree on an encryption algorithm"</h2>
     <p>The server is offering only ciphers Malvek cannot negotiate. Enabling
       AES-GCM or AES-CTR on the server side resolves it. Malvek does not
       support chacha20-poly1305.</p>
 
-    <h2>Can I get my keys back if I lose my phone?</h2>
-    <p>No, and that is the trade. Malvek has no server, so a key generated on
-      your device exists only there &mdash; nobody, including us, can restore
-      it. Keep a copy of anything you cannot afford to lose on a machine you
-      control. See the <a href="privacy.html">privacy policy</a> for the
-      whole picture.</p>
+    <h2>I lost or replaced my phone. Can I get my keys back?</h2>
+    <p>No, and that is the trade. Malvek has no server, so a private key
+      generated in the app exists only on that device &mdash; nobody,
+      including us, can restore it, and hosts, passwords and scripts are in
+      the same position. On the new phone, generate a new key in the
+      <strong>Keys</strong> tab, add its public key to
+      <code>~/.ssh/authorized_keys</code> on each server (the
+      <a href="ssh-key-iphone.html">SSH key guide</a> shows how), and remove
+      the old phone's line from that file. If the key was your only way in,
+      use a password, another machine that still has access, or your
+      provider's console to add the new one. See the
+      <a href="privacy.html">privacy policy</a> for the whole picture.</p>
 
     <h2>What does the purchase actually unlock?</h2>
     <p>The number of hosts you can save, and nothing else. Three are free. The
-      terminal, SFTP, saved scripts, and SSH key generation and import all work
-      without paying. It is one payment, not a subscription.</p>
+      terminal, SFTP, port forwarding, saved scripts, and SSH key generation
+      and import all work without paying. It is one payment of $14.99 (shown
+      in your local currency), not a subscription.</p>
+
+    <h2>I already paid. How do I restore the purchase?</h2>
+    <p>Open <strong>Settings</strong> (the gear on the Hosts screen), tap
+      <strong>Unlock Malvek</strong>, then <strong>Restore purchases</strong>.
+      You need to be signed in to the App Store with the Apple Account that
+      bought it. There is no Malvek account involved, and restoring does not
+      charge you again.</p>
 
     <h2>Reporting a bug</h2>
     <p>Email the address above with the iPhone model, the iOS version, and what

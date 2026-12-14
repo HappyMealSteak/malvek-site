@@ -3,9 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to SSH into a Raspberry Pi from your iPhone — Malvek</title>
-<meta name="description" content="Step-by-step: enable SSH on a Raspberry Pi, connect from your iPhone, set up key-based login, and copy files over SFTP — no subscription app required.">
+<title>How to SSH into a Raspberry Pi from your iPhone | Malvek</title>
+<meta name="description" content="Enable SSH on a Raspberry Pi, connect from your iPhone, set up key-based login and copy files over SFTP. A step-by-step guide that takes about ten minutes.">
+<!-- seo:begin -->
 <link rel="canonical" href="https://malvekconnect.com/ssh-raspberry-pi-iphone.html">
+<meta name="apple-itunes-app" content="app-id=6795195137">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Malvek">
+<meta property="og:title" content="How to SSH into a Raspberry Pi from your iPhone | Malvek">
+<meta property="og:description" content="Enable SSH on a Raspberry Pi, connect from your iPhone, set up key-based login and copy files over SFTP. A step-by-step guide that takes about ten minutes.">
+<meta property="og:url" content="https://malvekconnect.com/ssh-raspberry-pi-iphone.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How to SSH into a Raspberry Pi from your iPhone | Malvek">
+<meta name="twitter:description" content="Enable SSH on a Raspberry Pi, connect from your iPhone, set up key-based login and copy files over SFTP. A step-by-step guide that takes about ten minutes.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to SSH into a Raspberry Pi from your iPhone",
+  "description": "Enable SSH on a Raspberry Pi, connect from your iPhone, set up key-based login and copy files over SFTP. A step-by-step guide that takes about ten minutes.",
+  "url": "https://malvekconnect.com/ssh-raspberry-pi-iphone.html",
+  "inLanguage": "en",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Turn on SSH on the Pi",
+      "text": "Enable SSH in Raspberry Pi Imager's OS customisation settings before flashing, or on a running Pi with sudo raspi-config or sudo systemctl enable --now ssh. Run hostname -I to find the Pi's address."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Connect from your iPhone",
+      "text": "In an SSH app such as Malvek, add a host with the Pi's address, port 22, your username and password, then tap it to open a terminal and confirm the host key fingerprint."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Switch to key-based login",
+      "text": "Generate an Ed25519 key on the phone, append its public key to ~/.ssh/authorized_keys on the Pi, then set the host to use the saved private key."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Copy files with SFTP",
+      "text": "Long-press the host and choose Browse files to upload and download files over the same SSH connection."
+    }
+  ],
+  "totalTime": "PT10M"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Malvek",
+      "item": "https://malvekconnect.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "SSH into a Raspberry Pi from iPhone",
+      "item": "https://malvekconnect.com/ssh-raspberry-pi-iphone.html"
+    }
+  ]
+}
+</script>
+<!-- seo:end -->
 <style>
   :root {
     --bg: #f4f9f4;

@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSH two-factor (verification code) on iPhone | Malvek</title>
+<meta name="description" content="Connect from an iPhone or iPad to an SSH server that asks for a verification code. What the app asks, what it remembers, and how to turn on TOTP on your server.">
+<!-- seo:begin -->
+<link rel="canonical" href="https://malvekconnect.com/ssh-two-factor-iphone.html">
+<meta name="apple-itunes-app" content="app-id=6795195137">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Malvek">
+<meta property="og:title" content="SSH two-factor (verification code) on iPhone | Malvek">
+<meta property="og:description" content="Connect from an iPhone or iPad to an SSH server that asks for a verification code. What the app asks, what it remembers, and how to turn on TOTP on your server.">
+<meta property="og:url" content="https://malvekconnect.com/ssh-two-factor-iphone.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SSH two-factor (verification code) on iPhone | Malvek">
+<meta name="twitter:description" content="Connect from an iPhone or iPad to an SSH server that asks for a verification code. What the app asks, what it remembers, and how to turn on TOTP on your server.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to sign in to an SSH server with a verification code on iPhone and iPad",
+  "description": "Connect from an iPhone or iPad to an SSH server that asks for a verification code. What the app asks, what it remembers, and how to turn on TOTP on your server.",
+  "url": "https://malvekconnect.com/ssh-two-factor-iphone.html",
+  "inLanguage": "en",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Save the host as usual",
+      "text": "Add the host with its username and a password or SSH key. There is no two-factor switch and no field for a code."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Connect and answer the prompt",
+      "text": "Tap the host, then type the current code from your authenticator app into the Sign in dialog and tap Continue."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Malvek",
+      "item": "https://malvekconnect.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "SSH two-factor on iPhone",
+      "item": "https://malvekconnect.com/ssh-two-factor-iphone.html"
+    }
+  ]
+}
+</script>
+<!-- seo:end -->
+<style>
+  :root {
+    --bg: #f4f9f4;
+    --fg: #0f1a14;
+    --muted: #4a5a51;
+    --accent: #2fbf71;
+    --card: #ffffff;
+    --border: #dbe6df;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1a14;
+      --fg: #eef5f0;
+      --muted: #a9bdb1;
+      --accent: #3fd684;
+      --card: #16241c;
+      --border: #24352b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 24px 96px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 28px;
+  }
+  .glyph {
+    width: 20px; height: 20px;
+    border-radius: 6px;
+    background: linear-gradient(160deg, #0f1a14, #1c2e22);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    font: 700 12px/1 monospace;
+  }
+  h1 {
+    font-size: 40px;
+    line-height: 1.15;
+    margin: 0 0 16px;
+    letter-spacing: -0.02em;
+  }
+  p.lead {
+    font-size: 18px;
+    color: var(--muted);
+    margin: 0 0 40px;
+    max-width: 52ch;
+  }
+  .features {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 48px;
+  }
+  .feature {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .feature h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+  }
+  .feature p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 56px;
+  }
+  .cta a {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border: 1px solid var(--border);
+    color: var(--fg);
+  }
+  .cta a.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #06130c;
+  }
+  footer {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    color: var(--muted);
+    font-size: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-between;
+  }
+  footer a { color: inherit; }
+</style>
+<style>
+  table { width:100%; border-collapse:collapse; margin:8px 0 40px; font-size:14px; }
+  th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:13px; }
+  h2 { font-size:20px; margin:40px 0 12px; }
+  h3 { font-size:16px; margin:24px 0 8px; }
+  .note { color:var(--muted); font-size:13px; }
+  a { color:var(--fg); }
+</style>
+<style>
+  pre { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:13px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.92em; }
+  ol li, ul li { margin-bottom:8px; }
+  .warn { border-left:3px solid var(--accent); padding:4px 0 4px 14px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="badge" href="index.html" style="text-decoration:none"><span class="glyph">&gt;_</span> Malvek</a>
+    <h1>SSH two-factor authentication on iPhone and iPad</h1>
+    <p class="lead">
+      Some servers ask for more than a password or key at sign-in, most often
+      a six-digit verification code from an authenticator app. This guide
+      covers connecting to such a server from your phone, and how to turn the
+      code on for a server of your own.
+    </p>
+
+    <h2>How it works, in one paragraph</h2>
+    <p>SSH has a sign-in method called <em>keyboard-interactive</em>: the
+      server sends one or more questions, the client shows them to you, and
+      your answers go back. Two-factor setups use it for their code prompt,
+      for example <code>Verification code:</code> from Google Authenticator's
+      PAM module. Other two-factor systems that plug into the server the same
+      way, Duo among them, send their prompts through it too. An SSH app that does not
+      answer these questions fails with a plain &ldquo;authentication
+      failed&rdquo;, however correct the password is.</p>
+
+    <h2>What you need</h2>
+    <ul>
+      <li>A server that asks for a code. To set one up, see
+        <a href="#server">the server section</a> below.</li>
+      <li>An SSH app that answers keyboard-interactive prompts. This guide
+        uses <a href="https://apps.apple.com/app/id6795195137">Malvek</a>
+        1.0.8 or later. Two-factor sign-in is free and is not behind the
+        purchase.</li>
+      <li>Your authenticator app, with the account for this server already
+        added. Malvek does not generate codes itself.</li>
+    </ul>
+
+    <h2>1. Save the host as usual</h2>
+    <p>Add the host with its username and either a password or an SSH key,
+      the same as any other server. There is no two-factor switch to turn on
+      and no field for a code. Malvek answers the server's questions when the
+      server asks them.</p>
+
+    <h2>2. Connect and answer the prompt</h2>
+    <ol>
+      <li>Have the current code ready in your authenticator app, then tap the
+        host in Malvek to connect.</li>
+      <li>A dialog appears, titled <strong>Sign in to</strong> followed by the
+        host's name, with the line <em>The server is asking for more before it
+        lets you in.</em> If the server sends its own title or instructions,
+        those are shown instead.</li>
+      <li>The dialog has one field for each question, labelled with the
+        server's own wording, such as <strong>Verification code</strong>.
+        Answers the server marks as secret are hidden while you type.</li>
+      <li>Type the code and tap <strong>Continue</strong>. The terminal opens
+        once the server accepts it.</li>
+    </ol>
+    <p>If the code is wrong, the sign-in ends with &ldquo;Authentication
+      failed. Check the username, password, or key.&rdquo; Malvek makes one
+      attempt per connection and the dialog does not come back, so connect
+      again and type a fresh code. <strong>Cancel</strong> gives up on the
+      sign-in and ends with the same message.</p>
+
+    <h2>What is saved and what is typed</h2>
+    <ul>
+      <li><strong>Your saved password is filled in for you</strong> in one
+        case only: the server sends a single hidden question that is plainly
+        the account password, such as <code>Password:</code> or
+        <code>deploy@web-01's password:</code>. You do not see a dialog for
+        that question.</li>
+      <li><strong>The saved password is sent once per connection.</strong> If
+        a server asks for the password a second time during the same sign-in,
+        Malvek shows the question instead of sending it again. An OpenSSH
+        server set up as described below does not ask twice: a wrong saved
+        password ends the sign-in with &ldquo;Authentication failed&rdquo;
+        before any code is asked for.</li>
+      <li><strong>Everything else is shown to you.</strong> Code prompts,
+        <code>New password:</code>, <code>(current) UNIX password:</code> and
+        anything Malvek does not recognise are never answered
+        automatically.</li>
+      <li><strong>Codes are never stored.</strong> What you type in the dialog
+        is sent to the server and not kept, so you enter a fresh code on every
+        connection.</li>
+    </ul>
+
+    <h2>Password + code, and key + code</h2>
+    <table>
+      <tr><th>Server asks for</th><th>Host saved with</th><th>What you see</th></tr>
+      <tr><td>Password, then code</td><td>Password</td><td>The password is sent for you. The dialog asks only for the code.</td></tr>
+      <tr><td>SSH key, then code</td><td>Key</td><td>The key is used first. The dialog then asks for the code.</td></tr>
+      <tr><td>SSH key, then password and code</td><td>Key</td><td>The dialog asks for the password, then comes back for the code. A key host has no saved password to fill in.</td></tr>
+      <tr><td>SSH key, then code</td><td>Password</td><td>The sign-in fails without asking anything. Save the host with its key.</td></tr>
+    </table>
+
+    <h2>What it does not do</h2>
+    <ul>
+      <li><strong>No built-in authenticator.</strong> Malvek cannot hold a
+        TOTP secret or produce codes. Use a separate authenticator app or a
+        hardware token that displays a code.</li>
+      <li><strong>No remembered device.</strong> There is no way to have the
+        app skip the code next time. That is decided by the server.</li>
+      <li><strong>The file browser asks again.</strong> SFTP opens its own
+        connection, so the server sends its questions a second time. If your
+        server refuses a code that has already been used (the setup below
+        does, when you answer <code>y</code> to disallowing reuse), the
+        second sign-in fails with the same code. Wait for the next one.</li>
+      <li><strong>There is a time limit.</strong> A terminal sign-in waits
+        about two minutes for your answer. After that the attempt ends and you
+        connect again.</li>
+      <li><strong>Typed answers only.</strong> The dialog sends back text. A
+        prompt that offers a numbered menu is answered by typing a passcode
+        or the number of the option you want.</li>
+      <li><strong>Tested with Google Authenticator.</strong> The behaviour on
+        this page was checked against OpenSSH with Google Authenticator's PAM
+        module on Debian 12, Debian 13 and Ubuntu 24.04. Duo and other
+        systems use the same kind of prompt but have not been tested with
+        Malvek.</li>
+    </ul>
+
+    <h2 id="server">Turning on a verification code on your own server</h2>
+    <p>These steps are for Debian, Ubuntu and Raspberry Pi OS, and add a
+      time-based code (TOTP) on top of your existing sign-in.</p>
+    <p class="warn">Keep the SSH session you are working in open until a
+      second, new connection has signed in successfully. A mistake in these
+      files can lock you out, and the open session is how you undo it.</p>
+    <ol>
+      <li>Install the PAM module:
+<pre><code>sudo apt install libpam-google-authenticator</code></pre></li>
+      <li>As the user who signs in (not with <code>sudo</code>), run the setup
+        and scan the QR code with your authenticator app. Answer <code>y</code>
+        to time-based tokens, and write down the emergency codes it prints.
+<pre><code>google-authenticator</code></pre>
+        Every account that signs in over SSH needs to do this. After the
+        next step, an account that has not is asked for a code it cannot
+        give.</li>
+      <li>Add this line to <code>/etc/pam.d/sshd</code>:
+<pre><code>auth required pam_google_authenticator.so</code></pre>
+        Placed at the end of the file, the server asks for the password first
+        and the code second.</li>
+      <li>Create <code>/etc/ssh/sshd_config.d/10-two-factor.conf</code>
+        containing:
+<pre><code>UsePAM yes
+KbdInteractiveAuthentication yes
+PasswordAuthentication no</code></pre>
+        Use a file here and do not add the lines to the end of
+        <code>/etc/ssh/sshd_config</code>. SSH keeps the first value it reads
+        for each option, and the stock <code>sshd_config</code> on Debian 12,
+        Debian 13 and Ubuntu 24.04 already contains
+        <code>KbdInteractiveAuthentication no</code>, so lines added below it
+        are ignored and nobody can sign in with a password at all. Files in
+        <code>sshd_config.d</code> are read before that line, in name order.
+        If another file there sets the same options, pick a name that sorts
+        ahead of it. Editing the existing line in <code>sshd_config</code>
+        to <code>yes</code> works too.
+        <br><br>
+        <code>PasswordAuthentication no</code> turns off only the plain
+        password method, which cannot carry a code. The password is still
+        asked for, as the first prompt. Malvek needs this line: with the
+        plain method left on, it is disconnected straight after the code is
+        accepted (see Troubleshooting).
+        <br><br>
+        On older OpenSSH (before 8.7) the second option is named
+        <code>ChallengeResponseAuthentication</code>.</li>
+      <li>Check the configuration and the values in effect, then restart SSH:
+<pre><code>sudo sshd -t
+sudo sshd -T | grep -i -e kbdinteractive -e passwordauthentication
+sudo systemctl restart ssh</code></pre>
+        The second command should print
+        <code>kbdinteractiveauthentication yes</code> and
+        <code>passwordauthentication no</code>.</li>
+      <li>From a second connection, sign in and confirm you are asked for the
+        code. Only then close the first session.</li>
+    </ol>
+
+    <h3>For key + code instead of password + code</h3>
+    <p>Add this line to the same <code>10-two-factor.conf</code> file so the
+      server requires the key and then the prompts, and restart SSH
+      again:</p>
+<pre><code>AuthenticationMethods publickey,keyboard-interactive</code></pre>
+    <p>As it stands the server asks for the account password and then the
+      code after the key. To be asked for the code only, comment out the
+      <code>@include common-auth</code> line in
+      <code>/etc/pam.d/sshd</code>. The account's public key must already be
+      in <code>~/.ssh/authorized_keys</code>, and the host must be saved in
+      Malvek with that key. A host saved with a password cannot sign in to a
+      server set up this way.</p>
+
+    <h2>Troubleshooting</h2>
+    <ul>
+      <li><strong>&ldquo;Authentication failed. Check the username, password,
+        or key.&rdquo;:</strong> the server turned down every method. This is
+        also the message after tapping Cancel, after one wrong code, after a
+        code the server has already seen, and after a wrong saved
+        password.</li>
+      <li><strong>The connection closes right after a correct code:</strong>
+        the server still has <code>PasswordAuthentication yes</code>. Malvek
+        offers a saved password by the plain method first. The server
+        refuses it, accepts the prompts, then drops the session; its log
+        shows <code>Failed password</code>, <code>Accepted
+        keyboard-interactive/pam</code> and <code>pam_setcred(): Permission
+        denied</code>. Set <code>PasswordAuthentication no</code> as in step
+        4, or <code>AuthenticationMethods keyboard-interactive</code>. Until
+        then every try also logs a failed password, which fail2ban counts
+        towards a ban (by default, five within ten minutes).</li>
+      <li><strong>Disconnected before any prompt, on a host saved with a
+        password:</strong> check <code>MaxAuthTries</code> on the server.
+        The refused plain-password try counts as one attempt, so the value
+        must be at least 2. The default is 6.</li>
+      <li><strong>The code is always rejected:</strong> time-based codes depend
+        on the clock. Check the date and time on the server
+        (<code>timedatectl</code>) and that your phone sets its time
+        automatically.</li>
+      <li><strong>No code prompt appears:</strong> if you are let in without
+        one, check the <code>pam_google_authenticator.so</code> line is
+        present. If you get &ldquo;Authentication failed&rdquo; without being
+        asked anything, <code>KbdInteractiveAuthentication</code> is most
+        likely still <code>no</code>. Run the <code>sshd -T</code> command
+        from step 5 to see the value in effect.</li>
+      <li><strong>The dialog closed by itself:</strong> the attempt ended
+        while it was open, because of the time limit or a dropped network.
+        Connect again.</li>
+      <li><strong>The password prompt shows up even though a password is
+        saved:</strong> the server rejected the saved password, or worded the
+        question in a way Malvek does not treat as a plain password prompt.
+        Type it in.</li>
+    </ul>
+
+    <div class="cta">
+      <a class="primary" href="https://apps.apple.com/app/id6795195137">Get Malvek on the App Store</a>
+      <a href="ssh-key-iphone.html">SSH key guide</a>
+      <a href="ssh-raspberry-pi-iphone.html">Raspberry Pi guide</a>
+    </div>
+
+    <footer>
+      <span>Malvek: free for 3 hosts, then $14.99 once</span>
+      <span><a href="privacy.html">Privacy Policy</a> &middot; <a href="support.html">Support</a></span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -3,9 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SSH port forwarding on iPhone and iPad: reach a database or web app behind your server — Malvek</title>
-<meta name="description" content="Set up an SSH tunnel (local port forwarding) on an iPhone or iPad to open a web dashboard, database or admin page that only your server can reach. Step by step, with the limits iOS puts on it.">
+<title>SSH port forwarding (tunnel) on iPhone and iPad | Malvek</title>
+<meta name="description" content="Set up an SSH tunnel (local port forwarding) on iPhone or iPad to open a web dashboard or database only your server can reach. Steps, plus what iOS limits.">
+<!-- seo:begin -->
 <link rel="canonical" href="https://malvekconnect.com/ssh-port-forwarding-iphone.html">
+<meta name="apple-itunes-app" content="app-id=6795195137">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Malvek">
+<meta property="og:title" content="SSH port forwarding (tunnel) on iPhone and iPad | Malvek">
+<meta property="og:description" content="Set up an SSH tunnel (local port forwarding) on iPhone or iPad to open a web dashboard or database only your server can reach. Steps, plus what iOS limits.">
+<meta property="og:url" content="https://malvekconnect.com/ssh-port-forwarding-iphone.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SSH port forwarding (tunnel) on iPhone and iPad | Malvek">
+<meta name="twitter:description" content="Set up an SSH tunnel (local port forwarding) on iPhone or iPad to open a web dashboard or database only your server can reach. Steps, plus what iOS limits.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to set up SSH port forwarding on iPhone and iPad",
+  "description": "Set up an SSH tunnel (local port forwarding) on iPhone or iPad to open a web dashboard or database only your server can reach. Steps, plus what iOS limits.",
+  "url": "https://malvekconnect.com/ssh-port-forwarding-iphone.html",
+  "inLanguage": "en",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Add a forward",
+      "text": "Connect to the host, open Port forwarding from the top bar menu, tap Add forward and enter a local port (1024 or higher), the remote host as the server sees it, and the remote port."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Open it",
+      "text": "For a web page, tap the open in browser icon on the forward's row. For anything else, point the other app at 127.0.0.1 and the local port you chose."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Malvek",
+      "item": "https://malvekconnect.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "SSH port forwarding on iPhone",
+      "item": "https://malvekconnect.com/ssh-port-forwarding-iphone.html"
+    }
+  ]
+}
+</script>
+<!-- seo:end -->
 <style>
   :root {
     --bg: #f4f9f4;

@@ -3,9 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to generate an SSH key on your iPhone and add it to a server — Malvek</title>
-<meta name="description" content="Create an Ed25519 SSH key on your iPhone, copy the public key to a Linux server, VPS or Raspberry Pi, and log in without a password. Also covers importing a key you already have.">
+<title>Generate an SSH key on iPhone and add it to a server | Malvek</title>
+<meta name="description" content="Create an Ed25519 SSH key on your iPhone, add the public key to a Linux server, VPS or Raspberry Pi, and log in without a password. Or import an existing key.">
+<!-- seo:begin -->
 <link rel="canonical" href="https://malvekconnect.com/ssh-key-iphone.html">
+<meta name="apple-itunes-app" content="app-id=6795195137">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Malvek">
+<meta property="og:title" content="Generate an SSH key on iPhone and add it to a server | Malvek">
+<meta property="og:description" content="Create an Ed25519 SSH key on your iPhone, add the public key to a Linux server, VPS or Raspberry Pi, and log in without a password. Or import an existing key.">
+<meta property="og:url" content="https://malvekconnect.com/ssh-key-iphone.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Generate an SSH key on iPhone and add it to a server | Malvek">
+<meta name="twitter:description" content="Create an Ed25519 SSH key on your iPhone, add the public key to a Linux server, VPS or Raspberry Pi, and log in without a password. Or import an existing key.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to generate an SSH key on your iPhone and add it to a server",
+  "description": "Create an Ed25519 SSH key on your iPhone, add the public key to a Linux server, VPS or Raspberry Pi, and log in without a password. Or import an existing key.",
+  "url": "https://malvekconnect.com/ssh-key-iphone.html",
+  "inLanguage": "en",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Generate the key",
+      "text": "Open the Keys tab, tap Generate key, name it and tap Generate. An Ed25519 key pair is created and the private half is stored in the iOS Keychain."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Add the public key to the server",
+      "text": "Copy the public key and append it to ~/.ssh/authorized_keys on the server, paste it into your hosting provider's SSH keys page, or share it with the server's administrator."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Tell the app to use the key",
+      "text": "Edit the host, choose Private key as the login method, pick the saved key and save. The host should then connect without asking for a password."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Malvek",
+      "item": "https://malvekconnect.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Generate an SSH key on iPhone",
+      "item": "https://malvekconnect.com/ssh-key-iphone.html"
+    }
+  ]
+}
+</script>
+<!-- seo:end -->
 <style>
   :root {
     --bg: #f4f9f4;
