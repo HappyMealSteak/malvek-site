@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSH port forwarding on iPhone and iPad: reach a database or web app behind your server — Malvek</title>
+<meta name="description" content="Set up an SSH tunnel (local port forwarding) on an iPhone or iPad to open a web dashboard, database or admin page that only your server can reach. Step by step, with the limits iOS puts on it.">
+<link rel="canonical" href="https://malvekconnect.com/ssh-port-forwarding-iphone.html">
+<style>
+  :root {
+    --bg: #f4f9f4;
+    --fg: #0f1a14;
+    --muted: #4a5a51;
+    --accent: #2fbf71;
+    --card: #ffffff;
+    --border: #dbe6df;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1a14;
+      --fg: #eef5f0;
+      --muted: #a9bdb1;
+      --accent: #3fd684;
+      --card: #16241c;
+      --border: #24352b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 24px 96px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 28px;
+  }
+  .glyph {
+    width: 20px; height: 20px;
+    border-radius: 6px;
+    background: linear-gradient(160deg, #0f1a14, #1c2e22);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    font: 700 12px/1 monospace;
+  }
+  h1 {
+    font-size: 40px;
+    line-height: 1.15;
+    margin: 0 0 16px;
+    letter-spacing: -0.02em;
+  }
+  p.lead {
+    font-size: 18px;
+    color: var(--muted);
+    margin: 0 0 40px;
+    max-width: 52ch;
+  }
+  .features {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 48px;
+  }
+  .feature {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .feature h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+  }
+  .feature p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 56px;
+  }
+  .cta a {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border: 1px solid var(--border);
+    color: var(--fg);
+  }
+  .cta a.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #06130c;
+  }
+  footer {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    color: var(--muted);
+    font-size: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-between;
+  }
+  footer a { color: inherit; }
+</style>
+<style>
+  table { width:100%; border-collapse:collapse; margin:8px 0 40px; font-size:14px; }
+  th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:13px; }
+  h2 { font-size:20px; margin:40px 0 12px; }
+  h3 { font-size:16px; margin:24px 0 8px; }
+  .note { color:var(--muted); font-size:13px; }
+  a { color:var(--fg); }
+</style>
+<style>
+  pre { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:13px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.92em; }
+  ol li, ul li { margin-bottom:8px; }
+  .warn { border-left:3px solid var(--accent); padding:4px 0 4px 14px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="badge" href="index.html" style="text-decoration:none"><span class="glyph">&gt;_</span> Malvek</a>
+    <h1>SSH port forwarding on iPhone and iPad</h1>
+    <p class="lead">
+      Port forwarding lets your phone open a web page or service that only
+      your server can reach, such as a dashboard bound to localhost or a
+      database on a private network. The traffic travels inside your SSH
+      connection, so nothing new is exposed to the internet.
+    </p>
+
+    <h2>How it works, in one paragraph</h2>
+    <p>You pick a port on the phone, for example <code>8080</code>, and tell
+      the app where the server should send whatever arrives there, for example
+      <code>localhost:80</code>. While the SSH session is connected, opening
+      <code>http://localhost:8080</code> on the phone shows what the server
+      sees at <code>localhost:80</code>. On a computer this is
+      <code>ssh -L 8080:localhost:80 user@server</code>.</p>
+
+    <h2>What you need</h2>
+    <ul>
+      <li>A server you can already connect to over SSH.</li>
+      <li>An SSH app with local port forwarding. This guide uses
+        <a href="https://apps.apple.com/app/id6795195137">Malvek</a> 1.0.8 or
+        later. Port forwarding is free and is not behind the purchase.</li>
+      <li>A server that allows forwarding. Most do by default. If yours does
+        not, see Troubleshooting below.</li>
+    </ul>
+
+    <h2>1. Add a forward</h2>
+    <ol>
+      <li>Connect to the host so the terminal is open.</li>
+      <li>Tap the <strong>&bull;&bull;&bull;</strong> button in the top bar and
+        choose <strong>Port forwarding</strong>.</li>
+      <li>Tap <strong>Add forward</strong> and fill in three fields:
+        <ul>
+          <li><strong>Local port</strong>: the port on the phone, 1024 or
+            higher. <code>8080</code> is a common choice.</li>
+          <li><strong>Remote host</strong>: the destination as the server sees
+            it. Leave <code>localhost</code> to mean the server itself, or
+            enter another machine the server can reach, such as
+            <code>db.internal</code> or <code>10.0.0.12</code>.</li>
+          <li><strong>Remote port</strong>: the port of the service, such as
+            <code>80</code>, <code>3000</code> or <code>5432</code>.</li>
+        </ul>
+      </li>
+      <li>Tap <strong>Add</strong>. The row shows
+        <em>Listening on 127.0.0.1:8080</em> when it is ready.</li>
+    </ol>
+    <p>Forwards are saved with the host and start again each time you connect.
+      Use the switch to pause one, or swipe the row to delete it.</p>
+
+    <h2>2. Open it</h2>
+    <p>For a web page, tap the <strong>open in browser</strong> icon on the
+      row. The page opens inside Malvek, which keeps the tunnel running while
+      you look at it.</p>
+    <p>For anything else, point the other app at host <code>127.0.0.1</code>
+      and the local port you chose. See the next section for when that works.</p>
+
+    <h2>What iOS allows, and what it does not</h2>
+    <p class="warn">A forward runs while the session is connected and Malvek
+      is on screen. iOS suspends apps shortly after you switch away from them,
+      and a suspended app cannot carry traffic.</p>
+    <ul>
+      <li><strong>Web pages</strong> work well, because the in-app browser
+        keeps Malvek in front.</li>
+      <li><strong>Another app</strong>, such as a database client, works on an
+        iPad with the two apps side by side in Split View. On an iPhone the
+        tunnel is likely to pause once the other app takes over the screen.</li>
+      <li>The forward listens on the phone only
+        (<code>127.0.0.1</code>). Other devices on your Wi-Fi cannot use it.</li>
+    </ul>
+
+    <h2>Common forwards</h2>
+    <table>
+      <tr><th>To reach</th><th>Local port</th><th>Remote host</th><th>Remote port</th></tr>
+      <tr><td>The server's own web server</td><td>8080</td><td>localhost</td><td>80</td></tr>
+      <tr><td>A dev server (Node, Rails, Vite)</td><td>3000</td><td>localhost</td><td>3000</td></tr>
+      <tr><td>Grafana</td><td>3000</td><td>localhost</td><td>3000</td></tr>
+      <tr><td>Jupyter</td><td>8888</td><td>localhost</td><td>8888</td></tr>
+      <tr><td>A router or NAS admin page on the server's network</td><td>8443</td><td>192.168.1.1</td><td>443</td></tr>
+      <tr><td>A database on a private network</td><td>5432</td><td>db.internal</td><td>5432</td></tr>
+    </table>
+
+    <h2>Troubleshooting</h2>
+    <ul>
+      <li><strong>&ldquo;Port is already in use on this device&rdquo;:</strong>
+        another forward or app holds that local port. Choose a different
+        one.</li>
+      <li><strong>&ldquo;Port is reserved&rdquo;:</strong> local ports below
+        1024 are not available to apps on iOS. Use 1024 or higher; the remote
+        port can still be 80 or 443.</li>
+      <li><strong>&ldquo;The server could not reach host:port&rdquo;:</strong>
+        the SSH connection is fine, but nothing answered at the destination.
+        Check the service is running and the port is right. Remember the
+        remote host is resolved by the server, not by the phone.</li>
+      <li><strong>Every forward fails on one server:</strong> forwarding may be
+        turned off there. Look for <code>AllowTcpForwarding no</code> in
+        <code>/etc/ssh/sshd_config</code>, or a <code>no-port-forwarding</code>
+        option on your key's line in <code>authorized_keys</code>.</li>
+      <li><strong>The page stops loading after switching apps:</strong> iOS
+        suspended Malvek. Return to it, and reconnect if the session
+        dropped.</li>
+      <li><strong>An HTTPS page shows a certificate warning:</strong> the
+        certificate was issued for the real hostname, not for
+        <code>localhost</code>. That is expected through a tunnel.</li>
+    </ul>
+
+    <div class="cta">
+      <a class="primary" href="https://apps.apple.com/app/id6795195137">Get Malvek on the App Store</a>
+      <a href="ssh-key-iphone.html">SSH key guide</a>
+      <a href="sftp-iphone-transfer-files.html">File transfer guide</a>
+    </div>
+
+    <footer>
+      <span>Malvek: free for 3 hosts, then $14.99 once</span>
+      <span><a href="privacy.html">Privacy Policy</a> &middot; <a href="support.html">Support</a></span>
+    </footer>
+  </div>
+</body>
+</html>
