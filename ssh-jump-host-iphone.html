@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSH jump host (bastion, ProxyJump) on iPhone | Malvek</title>
+<meta name="description" content="Reach a server behind a bastion from an iPhone or iPad. Set up an SSH jump host, the same as ssh -J or ProxyJump, with what you see while connecting.">
+<!-- seo:begin -->
+<link rel="canonical" href="https://malvekconnect.com/ssh-jump-host-iphone.html">
+<meta name="apple-itunes-app" content="app-id=6795195137">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Malvek">
+<meta property="og:title" content="SSH jump host (bastion, ProxyJump) on iPhone | Malvek">
+<meta property="og:description" content="Reach a server behind a bastion from an iPhone or iPad. Set up an SSH jump host, the same as ssh -J or ProxyJump, with what you see while connecting.">
+<meta property="og:url" content="https://malvekconnect.com/ssh-jump-host-iphone.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://malvekconnect.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Malvek, an SSH client for iPhone you buy once">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://malvekconnect.com/og.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="twitter:title" content="SSH jump host (bastion, ProxyJump) on iPhone | Malvek">
+<meta name="twitter:description" content="Reach a server behind a bastion from an iPhone or iPad. Set up an SSH jump host, the same as ssh -J or ProxyJump, with what you see while connecting.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Malvek",
+      "item": "https://malvekconnect.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "SSH jump host on iPhone",
+      "item": "https://malvekconnect.com/ssh-jump-host-iphone.html"
+    }
+  ]
+}
+</script>
+<!-- seo:end -->
+<style>
+  :root {
+    --bg: #f4f9f4;
+    --fg: #0f1a14;
+    --muted: #4a5a51;
+    --accent: #2fbf71;
+    --card: #ffffff;
+    --border: #dbe6df;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1a14;
+      --fg: #eef5f0;
+      --muted: #a9bdb1;
+      --accent: #3fd684;
+      --card: #16241c;
+      --border: #24352b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 24px 96px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 28px;
+  }
+  .glyph {
+    width: 20px; height: 20px;
+    border-radius: 6px;
+    background: linear-gradient(160deg, #0f1a14, #1c2e22);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    font: 700 12px/1 monospace;
+  }
+  h1 {
+    font-size: 40px;
+    line-height: 1.15;
+    margin: 0 0 16px;
+    letter-spacing: -0.02em;
+  }
+  p.lead {
+    font-size: 18px;
+    color: var(--muted);
+    margin: 0 0 40px;
+    max-width: 52ch;
+  }
+  .features {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 48px;
+  }
+  .feature {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .feature h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+  }
+  .feature p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 56px;
+  }
+  .cta a {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border: 1px solid var(--border);
+    color: var(--fg);
+  }
+  .cta a.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #06130c;
+  }
+  footer {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    color: var(--muted);
+    font-size: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-between;
+  }
+  footer a { color: inherit; }
+</style>
+<style>
+  table { width:100%; border-collapse:collapse; margin:8px 0 40px; font-size:14px; }
+  th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:13px; }
+  h2 { font-size:20px; margin:40px 0 12px; }
+  h3 { font-size:16px; margin:24px 0 8px; }
+  .note { color:var(--muted); font-size:13px; }
+  a { color:var(--fg); }
+</style>
+<style>
+  pre { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:13px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.92em; }
+  ol li, ul li { margin-bottom:8px; }
+  .warn { border-left:3px solid var(--accent); padding:4px 0 4px 14px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="badge" href="index.html" style="text-decoration:none"><span class="glyph">&gt;_</span> Malvek</a>
+    <h1>SSH jump host on iPhone and iPad</h1>
+    <p class="lead">
+      A jump host, also called a bastion, is the one server on a private
+      network that accepts SSH from outside. To reach the machines behind it
+      you connect to the bastion first and go on from there. This guide sets
+      that up on a phone, so one tap opens the inner server.
+    </p>
+
+    <h2>How it works, in one paragraph</h2>
+    <p>The app signs in to the bastion, then asks it to open a connection to
+      the inner server and runs a second, separate SSH session through that
+      connection. The second session is encrypted end to end between the
+      phone and the inner server, so the bastion carries it without being
+      able to read it. On a computer this is
+      <code>ssh -J</code>:</p>
+    <pre><code>ssh -J alice@bastion.example.com deploy@10.0.5.20</code></pre>
+    <p>or, in <code>~/.ssh/config</code>:</p>
+    <pre><code>Host app-server
+    HostName 10.0.5.20
+    User deploy
+    ProxyJump alice@bastion.example.com</code></pre>
+
+    <h2>What you need</h2>
+    <ul>
+      <li>A bastion you can already connect to over SSH, and an account on
+        the server behind it.</li>
+      <li>An SSH app with jump host support. This guide uses
+        <a href="https://apps.apple.com/app/id6795195137">Malvek</a> 1.0.9 or
+        later. Jump hosts are free and are not behind the purchase.</li>
+      <li>Room for two saved hosts. The bastion and the inner server are each
+        a saved host, and both count toward the 3 free hosts.</li>
+      <li>A bastion that allows forwarding. Most do by default. If yours does
+        not, see Troubleshooting below.</li>
+    </ul>
+
+    <h2>1. Save the bastion as a host</h2>
+    <ol>
+      <li>On the <strong>Hosts</strong> screen, tap <strong>+</strong>.</li>
+      <li>Fill in the label, hostname, port and username, choose
+        <strong>Password</strong> or <strong>Private key</strong>, and tap
+        <strong>Save</strong>.</li>
+      <li>Tap the host once to check that it connects on its own. This is
+        optional, but it gets the bastion's host key check out of the way and
+        shows that its sign-in works before anything depends on it.</li>
+    </ol>
+
+    <h2>2. Point the inner server at it</h2>
+    <ol>
+      <li>Add the inner server as a host too, or tap the pencil icon on its
+        row to edit it. For <strong>Hostname</strong>, enter the address the
+        bastion would use to reach it, such as <code>10.0.5.20</code> or
+        <code>app.internal</code>. The name is looked up by the bastion, not
+        by the phone, so private addresses work.</li>
+      <li>Under <strong>Connect through (optional)</strong>, pick the
+        bastion. The other choice, <strong>Directly</strong>, is the
+        default.</li>
+      <li>Tap <strong>Save</strong>.</li>
+    </ol>
+    <p class="note">The <strong>Connect through</strong> field only appears
+      when there is another saved host to pick, so save the bastion first. A
+      host is never offered as its own jump host, and neither is any host
+      that already connects through the one you are editing, so a loop
+      cannot be saved.</p>
+
+    <h2>3. Connect</h2>
+    <p>Tap the inner server. The terminal shows both steps:</p>
+    <pre><code>Connecting to deploy@10.0.5.20:22...
+Through bastion (bastion.example.com)...</code></pre>
+    <p>Each machine is treated as it would be on its own:</p>
+    <ul>
+      <li><strong>Its own host key check.</strong> The first time, you are
+        asked to verify the fingerprint of each machine in turn. The
+        <em>Verify host identity</em> dialog for the bastion carries a
+        <em>Jump host: bastion</em> line so you can tell whose key it is.
+        Once trusted, a key is not asked about again unless it changes.</li>
+      <li><strong>Its own sign-in.</strong> The bastion is signed in to with
+        the username and password or key saved on the bastion's host entry,
+        and the inner server with its own. If the bastion asks for a
+        verification code, the prompt is normally titled
+        <em>Sign in to bastion</em>.</li>
+    </ul>
+    <p>From then on it is an ordinary session. The connection to the bastion
+      stays open underneath for as long as the session does, and closes with
+      it.</p>
+
+    <h2>Files and port forwarding</h2>
+    <ul>
+      <li><strong>File transfer</strong> goes through the jump host as well.
+        Open the file browser for the inner server as usual and it connects
+        the same way. It makes its own connection, so a bastion that asks for
+        a verification code asks again.</li>
+      <li><strong><a href="ssh-port-forwarding-iphone.html">Port
+        forwards</a></strong> on the inner server work unchanged. They run
+        inside the inner session, so <strong>Remote host</strong> is still
+        the destination as the inner server sees it.</li>
+    </ul>
+
+    <h2>More than one hop</h2>
+    <p>A jump host can itself connect through another host. Edit the bastion
+      and give it a <strong>Connect through</strong> of its own, and the app
+      works outward along the chain: one <em>Through &hellip;</em> line, one
+      host key check and one sign-in per machine. Each machine in the chain
+      is a saved host and counts toward the free limit.</p>
+
+    <h2>Troubleshooting</h2>
+    <ul>
+      <li><strong>&ldquo;Connection failed: Jump host bastion: &hellip;&rdquo;:</strong>
+        the bastion is the machine that failed, and the rest of the line says
+        how. For example <em>Jump host bastion: Authentication failed. Check
+        the username, password, or key.</em> means the credentials saved on
+        the bastion's host entry were refused. Fix them there, not on the
+        inner server.</li>
+      <li><strong>An error with no &ldquo;Jump host&rdquo; prefix:</strong>
+        the bastion let you in and the problem is with the last step. Either
+        the bastion could not open a connection to the inner server, or the
+        inner server refused the sign-in. Check the inner host's hostname and
+        port as the bastion sees them, then its username and key.</li>
+      <li><strong>The bastion connects on its own but nothing works through
+        it:</strong> forwarding may be turned off there. Look for
+        <code>AllowTcpForwarding no</code> in
+        <code>/etc/ssh/sshd_config</code> on the bastion, or a
+        <code>no-port-forwarding</code> option on your key's line in
+        <code>authorized_keys</code>. When the bastion cannot open the
+        onward connection, the terminal says so by name: the bastion's
+        label, then <em>could not connect to</em> and the inner server's
+        address. The attempt gives up after fifteen seconds, and the
+        &times; at the top right cancels it sooner.</li>
+      <li><strong>&ldquo;Connect through&rdquo; is missing from the form:</strong>
+        there is no other saved host that could be used. Save the bastion
+        first.</li>
+      <li><strong>The bastion is missing from the list:</strong> it already
+        connects through the host you are editing, directly or further down
+        a chain. Picking it would make a loop.</li>
+      <li><strong>You deleted the bastion:</strong> hosts that connected
+        through it go back to <strong>Directly</strong>, which will fail for
+        a server on a private network. Save the bastion again and pick it
+        under <strong>Connect through</strong>.</li>
+      <li><strong>Errors in the file browser</strong> do not name the
+        machine. If the cause is unclear, open a terminal to the same host,
+        where a bastion failure is labelled.</li>
+    </ul>
+
+    <div class="cta">
+      <a class="primary" href="https://apps.apple.com/app/id6795195137">Get Malvek on the App Store</a>
+      <a href="ssh-key-iphone.html">SSH key guide</a>
+      <a href="ssh-port-forwarding-iphone.html">Port forwarding guide</a>
+    </div>
+
+    <footer>
+      <span>Malvek: free for 3 hosts, then $14.99 once</span>
+      <span><a href="privacy.html">Privacy Policy</a> &middot; <a href="support.html">Support</a></span>
+    </footer>
+  </div>
+</body>
+</html>

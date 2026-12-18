@@ -128,7 +128,7 @@
   <div class="wrap">
     <a class="back" href="index.html">&larr; Malvek</a>
     <h1>Support</h1>
-    <p class="updated">Malvek for iPhone and iPad &middot; covers version 1.0.8</p>
+    <p class="updated">Malvek for iPhone and iPad &middot; covers version 1.0.9</p>
 
     <div class="summary">
       <p><strong>Email <a href="mailto:support@malvekconnect.com">support@malvekconnect.com</a></strong>
@@ -174,11 +174,11 @@
     </ul>
 
     <h2>I fixed the host's settings, but it still shows the old error</h2>
-    <p>In 1.0.8, opening a host again after a failed connection shows the
-      previous attempt rather than starting a new one. Tap the reconnect
-      arrow at the top right of the terminal screen. It appears whenever the
-      status reads <strong>Error</strong> or <strong>Closed</strong>, and it
-      connects with the host's current settings.</p>
+    <p>Update to 1.0.9 or later: opening a host again after a failed
+      connection now tries again with the host's current settings. In 1.0.8
+      it showed the previous attempt instead; there, tap the reconnect arrow
+      at the top right of the terminal screen. The arrow appears whenever
+      the status reads <strong>Error</strong> or <strong>Closed</strong>.</p>
 
     <h2>It asks me to verify a host key</h2>
     <p>That is deliberate, and it is the same thing the <code>ssh</code> command
@@ -209,6 +209,15 @@
       server then asks again, the password was not accepted and you are
       prompted to type it. This works for hosts that sign in with a key as
       well as with a password.</p>
+
+    <h2>How do I reach a server behind a jump host (bastion)?</h2>
+    <p>Save the jump host as an ordinary host first. Then edit the server
+      behind it and choose the jump host under <strong>Connect
+      through</strong>. Each machine has its own host key check and its own
+      sign-in, and a failure on the jump host is labelled <em>Jump host</em>
+      with its name. Needs version 1.0.9 or later. The
+      <a href="ssh-jump-host-iphone.html">jump host guide</a> has the
+      details.</p>
 
     <h2>How do I set up port forwarding?</h2>
     <p>Connect to the host, tap the <strong>&bull;&bull;&bull;</strong> button

@@ -231,7 +231,7 @@
         <a href="#server">the server section</a> below.</li>
       <li>An SSH app that answers keyboard-interactive prompts. This guide
         uses <a href="https://apps.apple.com/app/id6795195137">Malvek</a>
-        1.0.8 or later. Two-factor sign-in is free and is not behind the
+        1.0.9 or later. Two-factor sign-in is free and is not behind the
         purchase.</li>
       <li>Your authenticator app, with the account for this server already
         added. Malvek does not generate codes itself.</li>
@@ -357,9 +357,10 @@ PasswordAuthentication no</code></pre>
         <br><br>
         <code>PasswordAuthentication no</code> turns off only the plain
         password method, which cannot carry a code. The password is still
-        asked for, as the first prompt. Malvek needs this line: with the
-        plain method left on, it is disconnected straight after the code is
-        accepted (see Troubleshooting).
+        asked for, as the first prompt. Malvek 1.0.9 and later sign in with
+        or without this line. Malvek 1.0.8 needs it: with the plain method
+        left on, it is disconnected straight after the code is accepted (see
+        Troubleshooting).
         <br><br>
         On older OpenSSH (before 8.7) the second option is named
         <code>ChallengeResponseAuthentication</code>.</li>
@@ -395,19 +396,23 @@ sudo systemctl restart ssh</code></pre>
         code the server has already seen, and after a wrong saved
         password.</li>
       <li><strong>The connection closes right after a correct code:</strong>
-        the server still has <code>PasswordAuthentication yes</code>. Malvek
+        this happens on Malvek 1.0.8 when the server still has
+        <code>PasswordAuthentication yes</code>, and updating to 1.0.9 fixes
+        it. Version 1.0.8
         offers a saved password by the plain method first. The server
         refuses it, accepts the prompts, then drops the session; its log
         shows <code>Failed password</code>, <code>Accepted
         keyboard-interactive/pam</code> and <code>pam_setcred(): Permission
-        denied</code>. Set <code>PasswordAuthentication no</code> as in step
-        4, or <code>AuthenticationMethods keyboard-interactive</code>. Until
-        then every try also logs a failed password, which fail2ban counts
-        towards a ban (by default, five within ten minutes).</li>
+        denied</code>. If you cannot update, set
+        <code>PasswordAuthentication no</code> as in step 4, or
+        <code>AuthenticationMethods keyboard-interactive</code>. Until then
+        every try from 1.0.8 also logs a failed password, which fail2ban
+        counts towards a ban (by default, five within ten minutes).</li>
       <li><strong>Disconnected before any prompt, on a host saved with a
-        password:</strong> check <code>MaxAuthTries</code> on the server.
-        The refused plain-password try counts as one attempt, so the value
-        must be at least 2. The default is 6.</li>
+        password:</strong> on Malvek 1.0.8, check <code>MaxAuthTries</code>
+        on the server. Its refused plain-password try counts as one attempt,
+        so the value must be at least 2 (the default is 6). Version 1.0.9
+        does not make that extra try.</li>
       <li><strong>The code is always rejected:</strong> time-based codes depend
         on the clock. Check the date and time on the server
         (<code>timedatectl</code>) and that your phone sets its time
