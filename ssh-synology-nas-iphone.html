@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to SSH into a Synology NAS from your iPhone | Malvek</title>
+<meta name="description" content="Turn on SSH and SFTP in DSM, connect from your iPhone, set up key-based login, get root with sudo, and browse your shared folders. A step-by-step guide.">
+<!-- seo:begin -->
+<link rel="canonical" href="https://malvekconnect.com/ssh-synology-nas-iphone.html">
+<meta name="apple-itunes-app" content="app-id=6795195137">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Malvek">
+<meta property="og:title" content="How to SSH into a Synology NAS from your iPhone | Malvek">
+<meta property="og:description" content="Turn on SSH and SFTP in DSM, connect from your iPhone, set up key-based login, get root with sudo, and browse your shared folders. A step-by-step guide.">
+<meta property="og:url" content="https://malvekconnect.com/ssh-synology-nas-iphone.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://malvekconnect.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Malvek, an SSH client for iPhone you buy once">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://malvekconnect.com/og.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="twitter:title" content="How to SSH into a Synology NAS from your iPhone | Malvek">
+<meta name="twitter:description" content="Turn on SSH and SFTP in DSM, connect from your iPhone, set up key-based login, get root with sudo, and browse your shared folders. A step-by-step guide.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to SSH into a Synology NAS from your iPhone",
+  "description": "Turn on SSH and SFTP in DSM, connect from your iPhone, set up key-based login, get root with sudo, and browse your shared folders. A step-by-step guide.",
+  "url": "https://malvekconnect.com/ssh-synology-nas-iphone.html",
+  "inLanguage": "en",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Turn on SSH in DSM",
+      "text": "In DSM, go to Control Panel > Terminal & SNMP > Terminal and tick Enable SSH service. Only accounts in the administrators group can sign in over SSH."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Connect from your iPhone",
+      "text": "In an SSH app such as Malvek, add a host with the NAS's address, port 22, and an administrator's username and password, then tap it to open a terminal and confirm the host key fingerprint."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Get root when you need it",
+      "text": "Run sudo -i and enter your own account's password again."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Switch to key-based login",
+      "text": "Enable the user home service, generate an Ed25519 key on the phone, append its public key to ~/.ssh/authorized_keys on the NAS, tighten the folder permissions, then set the host to use the saved private key."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Browse files with SFTP",
+      "text": "Tick Enable SFTP service under Control Panel > File Services > FTP, then long-press the host and choose Browse files."
+    }
+  ],
+  "totalTime": "PT15M"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Malvek",
+      "item": "https://malvekconnect.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "SSH into a Synology NAS from iPhone",
+      "item": "https://malvekconnect.com/ssh-synology-nas-iphone.html"
+    }
+  ]
+}
+</script>
+<!-- seo:end -->
+<style>
+  :root {
+    --bg: #f4f9f4;
+    --fg: #0f1a14;
+    --muted: #4a5a51;
+    --accent: #2fbf71;
+    --card: #ffffff;
+    --border: #dbe6df;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1a14;
+      --fg: #eef5f0;
+      --muted: #a9bdb1;
+      --accent: #3fd684;
+      --card: #16241c;
+      --border: #24352b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 24px 96px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 28px;
+  }
+  .glyph {
+    width: 20px; height: 20px;
+    border-radius: 6px;
+    background: linear-gradient(160deg, #0f1a14, #1c2e22);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    font: 700 12px/1 monospace;
+  }
+  h1 {
+    font-size: 40px;
+    line-height: 1.15;
+    margin: 0 0 16px;
+    letter-spacing: -0.02em;
+  }
+  p.lead {
+    font-size: 18px;
+    color: var(--muted);
+    margin: 0 0 40px;
+    max-width: 52ch;
+  }
+  .features {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 48px;
+  }
+  .feature {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .feature h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+  }
+  .feature p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 56px;
+  }
+  .cta a {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border: 1px solid var(--border);
+    color: var(--fg);
+  }
+  .cta a.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #06130c;
+  }
+  footer {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    color: var(--muted);
+    font-size: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-between;
+  }
+  footer a { color: inherit; }
+</style>
+<style>
+  table { width:100%; border-collapse:collapse; margin:8px 0 40px; font-size:14px; }
+  th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:13px; }
+  h2 { font-size:20px; margin:40px 0 12px; }
+  .note { color:var(--muted); font-size:13px; }
+  a { color:var(--fg); }
+</style>
+<style>
+  pre { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:13px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.92em; }
+  ol li, ul li { margin-bottom:8px; }
+  .warn { border-left:3px solid var(--accent); padding:4px 0 4px 14px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="badge" href="index.html" style="text-decoration:none"><span class="glyph">&gt;_</span> Malvek</a>
+    <h1>How to SSH into a Synology NAS from your iPhone</h1>
+    <p class="lead">
+      Turn on SSH in DSM, connect from your phone, switch to key-based login,
+      and browse your shared folders over SFTP. Written for DSM 7; the few
+      places DSM 6 differs are noted.
+    </p>
+
+    <h2>1. Turn on SSH in DSM</h2>
+    <p>SSH is off by default. Sign in to DSM in a browser as an
+      administrator, then:</p>
+    <ol>
+      <li>Go to <strong>Control Panel → Terminal &amp; SNMP → Terminal</strong>.</li>
+      <li>Tick <strong>Enable SSH service</strong>. The port is 22 unless
+        you change it here.</li>
+      <li>Click <strong>Apply</strong>.</li>
+    </ol>
+    <p>Two things about DSM catch people out:</p>
+    <ul>
+      <li><strong>Only administrators can sign in.</strong> Synology limits
+        SSH to accounts in the local <em>administrators</em> group. A
+        standard user gets "permission denied" however right the password
+        is.</li>
+      <li><strong>QuickConnect does not carry SSH.</strong> Your phone needs
+        to reach the NAS directly: on the same Wi-Fi, or over a VPN when
+        you are away. Synology recommends a VPN over opening ports on your
+        router, and so do we.</li>
+    </ul>
+    <p>You need the NAS's address on your network. DSM shows it under
+      <strong>Control Panel → Network → Network Interface</strong>,
+      something like <code>192.168.1.50</code>.</p>
+
+    <h2>2. Connect from your iPhone</h2>
+    <p>This guide uses <a href="index.html">Malvek</a>, a free SSH and SFTP
+      app for iPhone, but the steps are similar in any SSH client.</p>
+    <ol>
+      <li>Open the <strong>Hosts</strong> tab and tap <strong>+</strong>.</li>
+      <li>Give it a label (say, <em>NAS</em>), enter the address from step 1
+        as the <strong>Hostname</strong>, leave <strong>Port</strong> at 22,
+        and enter the <strong>Username</strong> of an administrator
+        account.</li>
+      <li>Choose <strong>Password</strong>, enter that account's DSM
+        password, and tap <strong>Save</strong>.</li>
+      <li>Tap the host to open a terminal.</li>
+      <li>The first time, Malvek shows the NAS's host key fingerprint and
+        asks whether to trust it, the same check the <code>ssh</code>
+        command makes. Tap <strong>Trust &amp; continue</strong>. If that
+        fingerprint ever changes later, you'll get a red warning.</li>
+    </ol>
+    <p>You land in your home folder with a prompt like
+      <code>you@DiskStation:~$</code>. Shared folders live under the volume
+      they were created on, usually <code>/volume1</code>:</p>
+<pre><code>ls /volume1</code></pre>
+
+    <h2>3. Get root when you need it</h2>
+    <p>On DSM 6 and 7 you do not sign in as <code>root</code> with a
+      password. Sign in as yourself, then:</p>
+<pre><code>sudo -i</code></pre>
+    <p>Enter your own account's password again. Type <code>exit</code> to
+      drop back to your user. Most things people open SSH for (checking
+      Docker containers, reading logs, restarting a package) need root, and
+      a mistake as root on a NAS can cost data, so stay as your own user
+      until a command needs more.</p>
+
+    <h2>4. Switch to key-based login</h2>
+    <p>A key is safer than a password and you never type anything. DSM
+      needs one setting first, because your key lives in your home
+      folder:</p>
+    <ol>
+      <li>In DSM, go to <strong>Control Panel → User &amp; Group → Advanced
+        → User Home</strong> and tick <strong>Enable user home
+        service</strong>. (On DSM 6.2 the section is called
+        <strong>User</strong>.)</li>
+      <li>In Malvek, open the <strong>Keys</strong> tab, tap
+        <strong>Generate key</strong>, and name it. Malvek creates an
+        Ed25519 key on the phone. The private half stays in the iOS
+        Keychain.</li>
+      <li>Tap the new key and tap <strong>Copy</strong> to copy its public
+        key.</li>
+      <li>In your NAS terminal session, as your own user and not root, add
+        it to the authorized keys (paste the copied key between the
+        quotes):</li>
+    </ol>
+<pre><code>mkdir -p ~/.ssh
+echo 'PASTE-PUBLIC-KEY-HERE' &gt;&gt; ~/.ssh/authorized_keys
+chmod 755 ~
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/authorized_keys</code></pre>
+    <ol start="5">
+      <li>Back on the <strong>Hosts</strong> tab, edit the NAS, choose
+        <strong>Private key</strong>, tap <strong>Saved key</strong>, pick
+        the key you generated, and tap <strong>Save</strong>.</li>
+      <li>Disconnect and connect again. You should get straight in with no
+        password prompt.</li>
+    </ol>
+    <p>The three <code>chmod</code> lines matter more on a Synology than
+      elsewhere. DSM often creates home folders that other accounts can
+      write to, and the SSH server then ignores your key without telling
+      you why. The rule it enforces is that your home folder,
+      <code>.ssh</code> and <code>authorized_keys</code> belong to you and
+      nobody else can write to them.</p>
+    <p class="note">The <a href="ssh-key-iphone.html">SSH key guide</a> covers importing a key you already have, and what to do if you lose the phone.</p>
+
+    <h2>5. Browse files with SFTP</h2>
+    <p>On most servers SFTP comes with SSH. On a Synology it is a separate
+      switch:</p>
+    <ol>
+      <li>In DSM, go to <strong>Control Panel → File Services →
+        FTP</strong>.</li>
+      <li>Tick <strong>Enable SFTP service</strong> (port 22 by default)
+        and click <strong>Apply</strong>. You do not need to turn on plain
+        FTP.</li>
+      <li>In Malvek, long-press the host and choose <strong>Browse
+        files</strong>.</li>
+    </ol>
+    <p>DSM's SFTP shows your shared folders rather than the system's whole
+      file tree, so you will usually see <code>/photo</code> or
+      <code>/homes</code> where the terminal shows
+      <code>/volume1/photo</code>. The
+      <a href="sftp-iphone-transfer-files.html">file transfer guide</a>
+      covers uploads, downloads and saving to the Files app.</p>
+
+    <h2>Keeping it safe</h2>
+    <ul>
+      <li><strong>Turn on Auto Block.</strong> <strong>Control Panel →
+        Security → Protection → Auto Block</strong> bans an address after
+        repeated failed sign-ins, SSH included. (On DSM 6.2 it is under
+        <strong>Security → Account</strong>.)</li>
+      <li><strong>Deactivate the default <code>admin</code>
+        account</strong> once another administrator account works. It is
+        the first name every password-guessing script tries.</li>
+      <li><strong>Do not forward port 22 from the internet.</strong> Use a
+        VPN to reach the NAS from outside, or leave SSH switched off when
+        you are not using it; it takes one tick to turn back on.</li>
+    </ul>
+
+    <h2>Troubleshooting</h2>
+    <ul>
+      <li><strong>"Connection refused":</strong> the SSH service is off, or
+        you changed its port. Check step 1.</li>
+      <li><strong>Timeout:</strong> the phone cannot reach the NAS. Check
+        you are on the same network or your VPN is connected, and that the
+        address has not changed. A DHCP reservation on your router stops it
+        changing.</li>
+      <li><strong>Authentication failed with the right password:</strong>
+        the account is not in the administrators group, or Auto Block has
+        banned your phone's address after earlier failures. The block list
+        is on the same Auto Block screen.</li>
+      <li><strong>The key is ignored and you are asked for a
+        password:</strong> permissions. Run the three <code>chmod</code>
+        lines from step 4 again, and check the whole key ended up on one
+        line.</li>
+      <li><strong>The terminal works but Browse files fails:</strong> the
+        SFTP service is off. See step 5.</li>
+      <li><strong>Port forwarding through the NAS is refused:</strong> DSM's
+        SSH server commonly ships with forwarding turned off. Run
+        <code>sudo sshd -T | grep -i allowtcpforwarding</code> to see. The
+        <a href="ssh-port-forwarding-iphone.html">port forwarding guide</a>
+        explains the setting.</li>
+    </ul>
+
+    <div class="cta">
+      <a class="primary" href="https://apps.apple.com/app/id6795195137">Get Malvek on the App Store</a>
+      <a href="ssh-raspberry-pi-iphone.html">Raspberry Pi guide</a>
+      <a href="ssh-key-iphone.html">SSH key guide</a>
+      <a href="support.html">Support</a>
+    </div>
+
+    <footer>
+      <span>Malvek: free for 3 hosts, then $14.99 once</span>
+      <span><a href="privacy.html">Privacy Policy</a></span>
+    </footer>
+  </div>
+</body>
+</html>
