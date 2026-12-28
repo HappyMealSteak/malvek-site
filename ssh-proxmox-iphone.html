@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to SSH into a Proxmox server from your iPhone | Malvek</title>
+<meta name="description" content="Connect to a Proxmox VE host as root from your iPhone, manage VMs and containers with qm and pct, set up key login, and open the web UI through an SSH tunnel.">
+<!-- seo:begin -->
+<link rel="canonical" href="https://malvekconnect.com/ssh-proxmox-iphone.html">
+<meta name="apple-itunes-app" content="app-id=6795195137">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Malvek">
+<meta property="og:title" content="How to SSH into a Proxmox server from your iPhone | Malvek">
+<meta property="og:description" content="Connect to a Proxmox VE host as root from your iPhone, manage VMs and containers with qm and pct, set up key login, and open the web UI through an SSH tunnel.">
+<meta property="og:url" content="https://malvekconnect.com/ssh-proxmox-iphone.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://malvekconnect.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Malvek, an SSH client for iPhone you buy once">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://malvekconnect.com/og.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="twitter:title" content="How to SSH into a Proxmox server from your iPhone | Malvek">
+<meta name="twitter:description" content="Connect to a Proxmox VE host as root from your iPhone, manage VMs and containers with qm and pct, set up key login, and open the web UI through an SSH tunnel.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to SSH into a Proxmox server from your iPhone",
+  "description": "Connect to a Proxmox VE host as root from your iPhone, manage VMs and containers with qm and pct, set up key login, and open the web UI through an SSH tunnel.",
+  "url": "https://malvekconnect.com/ssh-proxmox-iphone.html",
+  "inLanguage": "en",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Find the address",
+      "text": "Use the same address you open the Proxmox VE web interface on, without the :8006. SSH is on port 22 and you sign in as root with the password chosen during installation."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Connect from your iPhone",
+      "text": "In an SSH app such as Malvek, add a host with the server's address, port 22, username root and the root password, then tap it to open a terminal and confirm the host key fingerprint."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Manage VMs and containers",
+      "text": "Run pveversion, qm list and pct list to see what is there. Use pct enter with a container ID for a shell inside it, and qm start, qm shutdown or qm stop with a VM ID."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Switch root to key-based login",
+      "text": "Generate an Ed25519 key on the phone and append its public key to /root/.ssh/authorized_keys, which Proxmox VE links to /etc/pve/priv/authorized_keys. Then set the host to use the saved private key."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Open the web interface through an SSH tunnel",
+      "text": "With the terminal open, add a port forward with local port 8006, remote host localhost and remote port 8006, then tap the open in browser icon on its row."
+    }
+  ],
+  "totalTime": "PT15M"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Malvek",
+      "item": "https://malvekconnect.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "SSH into a Proxmox server from iPhone",
+      "item": "https://malvekconnect.com/ssh-proxmox-iphone.html"
+    }
+  ]
+}
+</script>
+<!-- seo:end -->
+<style>
+  :root {
+    --bg: #f4f9f4;
+    --fg: #0f1a14;
+    --muted: #4a5a51;
+    --accent: #2fbf71;
+    --card: #ffffff;
+    --border: #dbe6df;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1a14;
+      --fg: #eef5f0;
+      --muted: #a9bdb1;
+      --accent: #3fd684;
+      --card: #16241c;
+      --border: #24352b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 24px 96px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 28px;
+  }
+  .glyph {
+    width: 20px; height: 20px;
+    border-radius: 6px;
+    background: linear-gradient(160deg, #0f1a14, #1c2e22);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    font: 700 12px/1 monospace;
+  }
+  h1 {
+    font-size: 40px;
+    line-height: 1.15;
+    margin: 0 0 16px;
+    letter-spacing: -0.02em;
+  }
+  p.lead {
+    font-size: 18px;
+    color: var(--muted);
+    margin: 0 0 40px;
+    max-width: 52ch;
+  }
+  .features {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 48px;
+  }
+  .feature {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .feature h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+  }
+  .feature p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 56px;
+  }
+  .cta a {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border: 1px solid var(--border);
+    color: var(--fg);
+  }
+  .cta a.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #06130c;
+  }
+  footer {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    color: var(--muted);
+    font-size: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-between;
+  }
+  footer a { color: inherit; }
+</style>
+<style>
+  table { width:100%; border-collapse:collapse; margin:8px 0 40px; font-size:14px; }
+  th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:13px; }
+  h2 { font-size:20px; margin:40px 0 12px; }
+  .note { color:var(--muted); font-size:13px; }
+  a { color:var(--fg); }
+</style>
+<style>
+  pre { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:13px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.92em; }
+  ol li, ul li { margin-bottom:8px; }
+  .warn { border-left:3px solid var(--accent); padding:4px 0 4px 14px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="badge" href="index.html" style="text-decoration:none"><span class="glyph">&gt;_</span> Malvek</a>
+    <h1>How to SSH into a Proxmox server from your iPhone</h1>
+    <p class="lead">
+      Connect to a Proxmox VE host as root, check on your virtual machines
+      and containers, switch to key-based login, and open the web
+      interface through an SSH tunnel. Nothing needs installing on the
+      server.
+    </p>
+
+    <h2>1. Find the address</h2>
+    <p>There is nothing to turn on. Proxmox VE runs an SSH server on port
+      22 and sets it up to let <code>root</code> sign in with a password.
+      That password is the one you chose for root during
+      installation.</p>
+    <p>The address is the one you already use for the web interface. If
+      you open <code>https://192.168.1.10:8006</code> in a browser, the SSH
+      address is <code>192.168.1.10</code>.</p>
+    <p>Your phone needs to reach the server directly: on the same network,
+      or over a VPN when you are away. The
+      <a href="ssh-tailscale-iphone.html">Tailscale guide</a> covers the
+      VPN route.</p>
+
+    <h2>2. Connect from your iPhone</h2>
+    <p>This guide uses <a href="index.html">Malvek</a>, a free SSH and SFTP
+      app for iPhone, but the steps are similar in any SSH client.</p>
+    <ol>
+      <li>Open the <strong>Hosts</strong> tab and tap <strong>+</strong>.</li>
+      <li>Give it a label (say, <em>Proxmox</em>), enter the address from
+        step 1 as the <strong>Hostname</strong>, leave
+        <strong>Port</strong> at 22, and enter <code>root</code> as the
+        <strong>Username</strong>.</li>
+      <li>Choose <strong>Password</strong>, enter the root password, and
+        tap <strong>Save</strong>.</li>
+      <li>Tap the host to open a terminal.</li>
+      <li>The first time, Malvek shows the server's host key fingerprint
+        and asks whether to trust it, the same check the <code>ssh</code>
+        command makes. Tap <strong>Trust &amp; continue</strong>. If that
+        fingerprint ever changes later, you'll get a red warning.</li>
+    </ol>
+    <p>The username is plain <code>root</code>. The web interface calls
+      the same account root in the PAM realm, but SSH does not take a
+      realm.</p>
+
+    <h2>3. Manage VMs and containers</h2>
+    <p>Proxmox VE has two main commands: <code>qm</code> for virtual
+      machines and <code>pct</code> for LXC containers. Both take the
+      guest's numeric ID. Start by looking at what is there:</p>
+<pre><code>pveversion
+qm list
+pct list</code></pre>
+    <p><code>pveversion</code> prints the Proxmox VE version, and
+      <code>pveversion -v</code> lists the version of every Proxmox VE
+      package. The two <code>list</code> commands show the virtual machines
+      and containers on this node with their IDs.</p>
+    <p>To get a shell inside a container, with no password and no SSH
+      server needed in the container:</p>
+<pre><code>pct enter 101</code></pre>
+    <p>Type <code>exit</code> to come back to the host. To start and stop
+      a virtual machine:</p>
+<pre><code>qm start 100
+qm shutdown 100
+qm stop 100</code></pre>
+    <p class="warn"><code>qm shutdown</code> and <code>qm stop</code> are
+      not the same. <code>shutdown</code> is like pressing the power
+      button: the guest gets the chance to shut down cleanly.
+      <code>stop</code> ends the virtual machine at once. Proxmox's
+      own manual compares it to pulling the power plug and warns that it
+      may damage the VM's data. Use <code>shutdown</code> unless the guest
+      is hung.</p>
+    <p>Containers work the same way with <code>pct start</code>,
+      <code>pct shutdown</code> and <code>pct stop</code>, and
+      <code>qm status 100</code> tells you whether a virtual machine is
+      running.</p>
+
+    <h2>4. Switch root to key-based login</h2>
+    <p>A key is safer than a password and you never type anything.</p>
+    <ol>
+      <li>In Malvek, open the <strong>Keys</strong> tab, tap
+        <strong>Generate key</strong>, and name it. Malvek creates an
+        Ed25519 key on the phone. The private half stays in the iOS
+        Keychain.</li>
+      <li>Tap the new key and tap <strong>Copy</strong> to copy its public
+        key.</li>
+      <li>In your Proxmox terminal session, add it to root's authorized
+        keys (paste the copied key between the quotes):</li>
+    </ol>
+<pre><code>echo 'PASTE-PUBLIC-KEY-HERE' &gt;&gt; /root/.ssh/authorized_keys</code></pre>
+    <ol start="4">
+      <li>Back on the <strong>Hosts</strong> tab, edit the server, choose
+        <strong>Private key</strong>, tap <strong>Saved key</strong>, pick
+        the key you generated, and tap <strong>Save</strong>.</li>
+      <li>Disconnect and connect again. You should get straight in with no
+        password prompt.</li>
+    </ol>
+    <p>That file is not an ordinary file on Proxmox VE. The system links
+      root's <code>authorized_keys</code> to
+      <code>/etc/pve/priv/authorized_keys</code>, which lives in the
+      cluster file system and merges the authorized keys of every node in
+      a cluster. Three things follow from that:</p>
+    <ul>
+      <li><strong>Use <code>&gt;&gt;</code>, never a single
+        <code>&gt;</code>.</strong> The file also holds the keys the
+        cluster nodes use to reach each other. Overwriting it removes
+        them.</li>
+      <li><strong>In a cluster, the key works on every node.</strong> Add
+        it once and root on each node accepts it.</li>
+      <li><strong>Leave the permissions alone.</strong> Our other guides
+        follow this step with <code>chmod</code> lines. Skip them here:
+        everything under <code>/etc/pve/priv/</code> is already readable by
+        root only.</li>
+    </ul>
+    <p class="note">The <a href="ssh-key-iphone.html">SSH key guide</a> covers importing a key you already have, and what to do if you lose the phone.</p>
+
+    <h2>5. Open the web interface through an SSH tunnel</h2>
+    <p>The Proxmox VE web interface listens on port 8006. If SSH is your
+      only way to reach the server, for example through a
+      <a href="ssh-jump-host-iphone.html">jump host</a>, you can carry the
+      web interface inside the SSH connection.</p>
+    <ol>
+      <li>Connect to the host so the terminal is open.</li>
+      <li>Tap the <strong>&bull;&bull;&bull;</strong> button in the top bar
+        and choose <strong>Port forwarding</strong>.</li>
+      <li>Tap <strong>Add forward</strong>. Enter <code>8006</code> as the
+        <strong>Local port</strong>, leave <strong>Remote host</strong> as
+        <code>localhost</code>, and enter <code>8006</code> as the
+        <strong>Remote port</strong>.</li>
+      <li>Tap <strong>Add</strong>. The row shows
+        <em>Listening on 127.0.0.1:8006</em> when it is ready.</li>
+      <li>Tap the <strong>open in browser</strong> icon on the row. The
+        page opens inside Malvek, which keeps the tunnel running while you
+        look at it.</li>
+    </ol>
+    <p>Two things to expect. The web interface is HTTPS only, so the
+      browser is sent on to the HTTPS address first. Recent Proxmox VE releases do
+      that redirect on their own. You will then usually see a
+      certificate warning, because the certificate was not issued for
+      <code>localhost</code>. That is expected through a tunnel. Sign in as
+      <code>root</code> in the PAM realm, as you would normally.</p>
+    <p>The forward is saved with the host and starts again each time you
+      connect. The
+      <a href="ssh-port-forwarding-iphone.html">port forwarding guide</a>
+      explains what iOS allows while a tunnel is open.</p>
+
+    <h2>Two-factor authentication</h2>
+    <p>Proxmox VE lets you add a TOTP code or a security key as a second
+      factor from the web interface. That second factor belongs to Proxmox
+      VE's own login. Proxmox's documentation describes it for signing in
+      to Proxmox VE and does not mention SSH, and users on the Proxmox
+      forum report that an SSH login as root still asks for the password
+      alone. Plan on SSH not being covered: turning on TOTP in the web
+      interface does not put a code in front of port 22.</p>
+    <p>A verification code for SSH is a separate, standard Linux setup on
+      the host. If you add one, the
+      <a href="ssh-two-factor-iphone.html">two-factor guide</a> shows what
+      the prompt looks like on the phone.</p>
+
+    <h2>Keeping it safe</h2>
+    <ul>
+      <li><strong>Do not forward port 22 or port 8006 from the
+        internet.</strong> You are signing in as root on the machine that
+        runs everything else. Use a VPN to reach it from outside.</li>
+      <li><strong>Read a command twice before you run it.</strong> There
+        is no <code>sudo</code> step to make you pause, and a command on
+        the host can affect every guest on it.</li>
+      <li><strong>Prefer <code>shutdown</code> to
+        <code>stop</code></strong> for guests that hold data you care
+        about.</li>
+      <li><strong>Do not turn off root login over SSH.</strong> Proxmox VE
+        uses SSH between cluster nodes for migration, replication and
+        remote consoles, with root's keys. Once your key works, you can
+        stop root signing in with a password by setting
+        <code>PermitRootLogin prohibit-password</code> in
+        <code>/etc/ssh/sshd_config</code>, which leaves key login working.
+        Run <code>sshd -t</code> to check the file, then
+        <code>systemctl restart ssh</code>. Keep your current session open
+        and test the key from a second connection first, so a typo can't
+        lock you out.</li>
+      <li><strong>Keep a second way in.</strong> The web interface has its
+        own <strong>Shell</strong> for each node, which works when SSH from
+        the phone does not.</li>
+    </ul>
+
+    <h2>Troubleshooting</h2>
+    <ul>
+      <li><strong>Timeout:</strong> the phone cannot reach the server.
+        Check you are on the same network or your VPN is connected, and
+        that you entered the address without <code>https://</code> and
+        without <code>:8006</code>.</li>
+      <li><strong>"Connection refused":</strong> something answered, but
+        not an SSH server on that port. Check the address is the Proxmox
+        host and not one of its guests, and that the port is 22.</li>
+      <li><strong>Authentication failed with the right password:</strong>
+        the username must be <code>root</code>, not <code>root@pam</code>.
+        An account that exists only in the web interface is not a system
+        user and cannot sign in over SSH.</li>
+      <li><strong>The key is ignored and you are asked for a
+        password:</strong> check the whole key ended up on one line. Run
+        <code>tail -n 2 /etc/pve/priv/authorized_keys</code> to look at
+        the end of the file.</li>
+      <li><strong>The forwarded web interface does not load:</strong>
+        check the row says <em>Listening on 127.0.0.1:8006</em>. An
+        older Proxmox VE release may not redirect to HTTPS on its own,
+        and the page then stays blank. If the page stops after you switch apps, iOS
+        suspended Malvek. Return to it, and reconnect if the session
+        dropped.</li>
+      <li><strong>SSH never asks for your TOTP code:</strong> that is
+        expected. See the two-factor section above.</li>
+    </ul>
+
+    <div class="cta">
+      <a class="primary" href="https://apps.apple.com/app/id6795195137">Get Malvek on the App Store</a>
+      <a href="ssh-key-iphone.html">SSH key guide</a>
+      <a href="ssh-port-forwarding-iphone.html">Port forwarding guide</a>
+      <a href="support.html">Support</a>
+    </div>
+
+    <footer>
+      <span>Malvek: free for 3 hosts, then $14.99 once</span>
+      <span><a href="privacy.html">Privacy Policy</a></span>
+    </footer>
+  </div>
+</body>
+</html>

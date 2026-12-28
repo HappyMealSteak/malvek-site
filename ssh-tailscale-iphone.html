@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to SSH into your home servers from anywhere with Tailscale and an iPhone | Malvek</title>
+<meta name="description" content="Install Tailscale on your server and iPhone, find the 100.x address or MagicDNS name, and SSH in over cellular. Covers Tailscale SSH and subnet routers.">
+<!-- seo:begin -->
+<link rel="canonical" href="https://malvekconnect.com/ssh-tailscale-iphone.html">
+<meta name="apple-itunes-app" content="app-id=6795195137">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Malvek">
+<meta property="og:title" content="How to SSH into your home servers from anywhere with Tailscale and an iPhone | Malvek">
+<meta property="og:description" content="Install Tailscale on your server and iPhone, find the 100.x address or MagicDNS name, and SSH in over cellular. Covers Tailscale SSH and subnet routers.">
+<meta property="og:url" content="https://malvekconnect.com/ssh-tailscale-iphone.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://malvekconnect.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Malvek, an SSH client for iPhone you buy once">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://malvekconnect.com/og.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="twitter:title" content="How to SSH into your home servers from anywhere with Tailscale and an iPhone | Malvek">
+<meta name="twitter:description" content="Install Tailscale on your server and iPhone, find the 100.x address or MagicDNS name, and SSH in over cellular. Covers Tailscale SSH and subnet routers.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to SSH into your home servers from anywhere with Tailscale and an iPhone",
+  "description": "Install Tailscale on your server and iPhone, find the 100.x address or MagicDNS name, and SSH in over cellular. Covers Tailscale SSH and subnet routers.",
+  "url": "https://malvekconnect.com/ssh-tailscale-iphone.html",
+  "inLanguage": "en",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Install Tailscale on the server",
+      "text": "On the server, run curl -fsSL https://tailscale.com/install.sh | sh and then sudo tailscale up, and open the URL it prints to sign in. Disable key expiry for the server in the admin console."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Install Tailscale on your iPhone",
+      "text": "Install Tailscale from the App Store, select Get Started, accept the prompt to install a VPN configuration, and log in with the same account you used for the server."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Find the server's Tailscale address",
+      "text": "Run tailscale ip --4 on the server, or copy the address from the Machines page of the admin console. With MagicDNS on, the machine name works too."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Add the host and connect",
+      "text": "In an SSH app such as Malvek, add a host with the 100.x address or MagicDNS name, port 22, and your username on the server, then tap it and confirm the host key fingerprint. Tailscale must be connected on the phone."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Reach devices that cannot run Tailscale",
+      "text": "Use a tailnet machine as a jump host, or make one a subnet router: enable IP forwarding, run sudo tailscale set --advertise-routes with your LAN range, and approve the route on the Machines page."
+    }
+  ],
+  "totalTime": "PT20M"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Malvek",
+      "item": "https://malvekconnect.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "SSH with Tailscale from iPhone",
+      "item": "https://malvekconnect.com/ssh-tailscale-iphone.html"
+    }
+  ]
+}
+</script>
+<!-- seo:end -->
+<style>
+  :root {
+    --bg: #f4f9f4;
+    --fg: #0f1a14;
+    --muted: #4a5a51;
+    --accent: #2fbf71;
+    --card: #ffffff;
+    --border: #dbe6df;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1a14;
+      --fg: #eef5f0;
+      --muted: #a9bdb1;
+      --accent: #3fd684;
+      --card: #16241c;
+      --border: #24352b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 24px 96px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 28px;
+  }
+  .glyph {
+    width: 20px; height: 20px;
+    border-radius: 6px;
+    background: linear-gradient(160deg, #0f1a14, #1c2e22);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    font: 700 12px/1 monospace;
+  }
+  h1 {
+    font-size: 40px;
+    line-height: 1.15;
+    margin: 0 0 16px;
+    letter-spacing: -0.02em;
+  }
+  p.lead {
+    font-size: 18px;
+    color: var(--muted);
+    margin: 0 0 40px;
+    max-width: 52ch;
+  }
+  .features {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 48px;
+  }
+  .feature {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .feature h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+  }
+  .feature p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 56px;
+  }
+  .cta a {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border: 1px solid var(--border);
+    color: var(--fg);
+  }
+  .cta a.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #06130c;
+  }
+  footer {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    color: var(--muted);
+    font-size: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-between;
+  }
+  footer a { color: inherit; }
+</style>
+<style>
+  table { width:100%; border-collapse:collapse; margin:8px 0 40px; font-size:14px; }
+  th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:13px; }
+  h2 { font-size:20px; margin:40px 0 12px; }
+  .note { color:var(--muted); font-size:13px; }
+  a { color:var(--fg); }
+</style>
+<style>
+  pre { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:13px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.92em; }
+  ol li, ul li { margin-bottom:8px; }
+  .warn { border-left:3px solid var(--accent); padding:4px 0 4px 14px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="badge" href="index.html" style="text-decoration:none"><span class="glyph">&gt;_</span> Malvek</a>
+    <h1>How to SSH into your home servers from anywhere with Tailscale and an iPhone</h1>
+    <p class="lead">
+      Put Tailscale on the server and on the phone, and the server gets a
+      private address your phone can reach from any network, cellular
+      included. Port 22 is never opened on your router. About twenty
+      minutes, start to finish.
+    </p>
+
+    <h2>How it works, in one paragraph</h2>
+    <p>Tailscale is a VPN that joins your own devices into one private
+      network, which it calls a tailnet. Every device in it gets an address
+      in the <code>100.64.0.0/10</code> range, something like
+      <code>100.101.102.103</code>, and keeps that address wherever it is.
+      Your phone connects to that address instead of the server's home
+      address. SSH itself does not change: the same SSH server answers and
+      the same username, password or key gets you in.</p>
+
+    <h2>1. Install Tailscale on the server</h2>
+    <p>On a Linux server, a Raspberry Pi included, run:</p>
+<pre><code>curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up</code></pre>
+    <p>The second command prints a URL. Open it in a browser and sign in to
+      add the server to your tailnet. For a Mac, a Windows PC or a NAS, use
+      the installer from Tailscale's download page instead.</p>
+    <p>The server also needs an SSH server running, as it would on your
+      home network. Our guides for a
+      <a href="ssh-raspberry-pi-iphone.html">Raspberry Pi</a>, a
+      <a href="ssh-into-mac-from-iphone.html">Mac</a> and a
+      <a href="ssh-synology-nas-iphone.html">Synology NAS</a> cover turning
+      it on.</p>
+    <p class="warn">Turn off key expiry for the server. By default a
+      device has to sign in to Tailscale again every 180 days, and when
+      that lapses, connections to it stop working. In the Tailscale admin
+      console, open the <strong>Machines</strong> page, open the menu at
+      the end of the server's row, and choose <strong>Disable Key
+      Expiry</strong>.</p>
+
+    <h2>2. Install Tailscale on your iPhone</h2>
+    <ol>
+      <li>Install <strong>Tailscale</strong> from the App Store. It needs
+        iOS 16 or later.</li>
+      <li>Open it, select <strong>Get Started</strong>, and accept the
+        prompt to install a VPN configuration.</li>
+      <li>Select <strong>Log in</strong> and sign in with the same account
+        you used for the server.</li>
+    </ol>
+    <p>Tailscale has to be connected on the phone whenever you want to
+      reach the server.</p>
+
+    <h2>3. Find the server's Tailscale address</h2>
+    <p>On the server, run:</p>
+<pre><code>tailscale ip --4</code></pre>
+    <p>It prints the server's <code>100.x</code> address. You can also
+      copy it from the <strong>Addresses</strong> column on the
+      <strong>Machines</strong> page of the admin console.</p>
+    <p>If MagicDNS is on, you can use the machine's name instead of the
+      number. A server named <code>homeserver</code> answers to
+      <code>homeserver</code>, and to its full name, which looks like
+      <code>homeserver.yak-bebop.ts.net</code>. MagicDNS is on by default
+      for tailnets created on or after October 20, 2022. For an older
+      tailnet, turn it on from the <strong>DNS</strong> page of the admin
+      console. A device that someone else shared with you only answers to
+      its full name.</p>
+
+    <h2>4. Add the host and connect</h2>
+    <p>This guide uses <a href="index.html">Malvek</a>, a free SSH and SFTP
+      app for iPhone, but the steps are similar in any SSH client.</p>
+    <ol>
+      <li>Open the <strong>Hosts</strong> tab and tap <strong>+</strong>.</li>
+      <li>Give it a label, enter the <code>100.x</code> address or the
+        MagicDNS name from step 3 as the <strong>Hostname</strong>, leave
+        <strong>Port</strong> at 22, and enter your
+        <strong>Username</strong> on the server. That is your account on
+        the server, not your Tailscale login.</li>
+      <li>Choose <strong>Password</strong> and enter the password, or
+        choose <strong>Private key</strong>, tap <strong>Saved
+        key</strong> and pick a key. Tap <strong>Save</strong>.</li>
+      <li>Tap the host to open a terminal.</li>
+      <li>The first time, Malvek shows the server's host key fingerprint
+        and asks whether to trust it, the same check the <code>ssh</code>
+        command makes. Tap <strong>Trust &amp; continue</strong>. If that
+        fingerprint ever changes later, you'll get a red warning.</li>
+    </ol>
+    <p>To prove it works away from home, turn off Wi-Fi on the phone and
+      connect again over cellular.</p>
+    <p>Everything else works as it does on your home network. Long-press
+      the host and choose <strong>Browse files</strong> for SFTP, and see
+      the <a href="ssh-port-forwarding-iphone.html">port forwarding
+      guide</a> to open a web dashboard on the server.</p>
+    <p class="note">The <a href="ssh-key-iphone.html">SSH key guide</a> covers generating a key on the phone and adding it to the server.</p>
+
+    <h2>Ordinary SSH or Tailscale SSH</h2>
+    <p>These are two different things with nearly the same name.</p>
+    <ul>
+      <li><strong>Ordinary SSH over the tailnet</strong> is what this guide
+        uses. Tailscale only carries the connection. Your server's own SSH
+        server answers, and it checks your password or key as usual. This
+        works with any SSH app.</li>
+      <li><strong>Tailscale SSH</strong> is an optional feature you turn on
+        per server with <code>sudo tailscale set --ssh</code>. Tailscale
+        then takes over port 22 for connections that arrive from the
+        tailnet and answers them itself, in place of your standard SSH
+        server. It decides who gets in from your Tailscale identity and
+        your tailnet's access rules. No password or SSH key is
+        checked.</li>
+    </ul>
+    <p>Can a separate SSH app on an iPhone use Tailscale SSH? Tailscale's
+      documentation says you can connect from any device running
+      Tailscale, so in principle yes, but expect it to behave
+      differently:</p>
+    <ul>
+      <li>The password or key saved on the host is not used. For SSH
+        clients that cannot sign in without one, Tailscale documents a
+        workaround: add the literal text <code>+password</code> to the
+        username, for example <code>ubuntu+password</code>, and enter any
+        password.</li>
+      <li>Under Tailscale's default policy, connections run in
+        <em>check mode</em>. You have to sign in to Tailscale again in a
+        browser before the session starts, by default once every 12
+        hours. The server supplies a sign-in URL as the connection starts,
+        and an SSH app has to show you that URL for this to work. If a
+        connection to a Tailscale SSH server waits and then fails, this
+        is the likely reason.</li>
+    </ul>
+    <p>You do not need Tailscale SSH for anything in this guide. If you
+      leave it off, nothing above applies. Turning it on also makes any
+      SSH connection already open to the server's Tailscale address
+      hang.</p>
+
+    <h2>5. Reach devices that cannot run Tailscale</h2>
+    <p>A router, a managed switch or a printer cannot join your tailnet.
+      There are two ways to reach one from the phone.</p>
+    <p><strong>For SSH only, use a jump host.</strong> Save a tailnet
+      machine on the same home network as a host, then save the other
+      device with its ordinary home address, such as
+      <code>192.168.1.1</code>, and pick the first host under
+      <strong>Connect through (optional)</strong>. The
+      <a href="ssh-jump-host-iphone.html">jump host guide</a> has the
+      steps. Nothing changes in Tailscale.</p>
+    <p><strong>For everything, set up a subnet router.</strong> One Linux
+      machine on your tailnet offers your whole home network to your other
+      devices. On that machine, turn on IP forwarding and advertise the
+      network, replacing <code>192.168.1.0/24</code> with your own
+      range:</p>
+<pre><code>echo 'net.ipv4.ip_forward = 1' | sudo tee -a /etc/sysctl.d/99-tailscale.conf
+echo 'net.ipv6.conf.all.forwarding = 1' | sudo tee -a /etc/sysctl.d/99-tailscale.conf
+sudo sysctl -p /etc/sysctl.d/99-tailscale.conf
+sudo tailscale set --advertise-routes=192.168.1.0/24</code></pre>
+    <p>Then approve the route. On the <strong>Machines</strong> page of the
+      admin console, select the machine with the <strong>Subnets</strong>
+      badge, go to its <strong>Subnets</strong> section, select
+      <strong>Review</strong>, tick the route and select
+      <strong>Save</strong>. An iPhone picks up approved routes on its
+      own. After that, add the device in Malvek with its ordinary home
+      address as the <strong>Hostname</strong>.</p>
+
+    <h2>Troubleshooting</h2>
+    <ul>
+      <li><strong>Timeout:</strong> Tailscale is not connected on the
+        phone, or the server has dropped off the tailnet. Open the
+        Tailscale app and check it is connected, then look for the server
+        on the <strong>Machines</strong> page. On the server,
+        <code>tailscale status</code> shows what it can see.</li>
+      <li><strong>It worked for months and then stopped:</strong> the
+        server's key expired. Run <code>sudo tailscale up</code> on the
+        server to sign in again, then disable key expiry as in
+        step 1.</li>
+      <li><strong>The name does not resolve:</strong> MagicDNS is off, or
+        the device was shared with you and needs its full name. The <code>100.x</code> address works without MagicDNS.</li>
+      <li><strong>"Connection refused":</strong> Tailscale is working, but
+        nothing is listening on port 22 on that machine. Turn on its SSH
+        server, or check the port.</li>
+      <li><strong>You get in without your key, or the connection waits
+        and never asks for a password:</strong> Tailscale SSH is turned on
+        for that server. See the section above. Run
+        <code>sudo tailscale set --ssh=false</code> on the server to go
+        back to its own SSH server.</li>
+      <li><strong>A device behind the subnet router does not
+        answer:</strong> the route has not been approved in the admin
+        console, or IP forwarding is not on. Repeat step 5.</li>
+    </ul>
+
+    <div class="cta">
+      <a class="primary" href="https://apps.apple.com/app/id6795195137">Get Malvek on the App Store</a>
+      <a href="ssh-key-iphone.html">SSH key guide</a>
+      <a href="ssh-jump-host-iphone.html">Jump host guide</a>
+      <a href="support.html">Support</a>
+    </div>
+
+    <footer>
+      <span>Malvek: free for 3 hosts, then $14.99 once</span>
+      <span><a href="privacy.html">Privacy Policy</a></span>
+    </footer>
+  </div>
+</body>
+</html>

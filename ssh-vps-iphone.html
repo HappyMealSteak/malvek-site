@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to SSH into a VPS from your iPhone | Malvek</title>
+<meta name="description" content="Generate an SSH key on your iPhone, paste it into your cloud provider's SSH keys form, connect to the new server, and lock it down. With provider usernames.">
+<!-- seo:begin -->
+<link rel="canonical" href="https://malvekconnect.com/ssh-vps-iphone.html">
+<meta name="apple-itunes-app" content="app-id=6795195137">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Malvek">
+<meta property="og:title" content="How to SSH into a VPS from your iPhone | Malvek">
+<meta property="og:description" content="Generate an SSH key on your iPhone, paste it into your cloud provider's SSH keys form, connect to the new server, and lock it down. With provider usernames.">
+<meta property="og:url" content="https://malvekconnect.com/ssh-vps-iphone.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://malvekconnect.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Malvek, an SSH client for iPhone you buy once">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://malvekconnect.com/og.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="twitter:title" content="How to SSH into a VPS from your iPhone | Malvek">
+<meta name="twitter:description" content="Generate an SSH key on your iPhone, paste it into your cloud provider's SSH keys form, connect to the new server, and lock it down. With provider usernames.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to SSH into a VPS from your iPhone",
+  "description": "Generate an SSH key on your iPhone, paste it into your cloud provider's SSH keys form, connect to the new server, and lock it down. With provider usernames.",
+  "url": "https://malvekconnect.com/ssh-vps-iphone.html",
+  "inLanguage": "en",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Generate a key on the phone",
+      "text": "In an SSH app such as Malvek, open the Keys tab, tap Generate key, name it, and copy the public key."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Give the public key to your provider",
+      "text": "Paste the public key into the provider's SSH keys form before or while you create the server, and select it for the new server."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Find the address and the username",
+      "text": "Copy the server's public IP address from the provider's control panel. The username is root on many providers, and ubuntu, admin or ec2-user on Amazon EC2 images."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Connect from your iPhone",
+      "text": "Add a host with the IP address, port 22 and the username, choose Private key and the saved key, then tap the host and confirm the host key fingerprint."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Lock the server down",
+      "text": "Create a user with sudo, copy your key to it, test it, then set PermitRootLogin no and PasswordAuthentication no, allow port 22 in the firewall, and turn the firewall on."
+    }
+  ],
+  "totalTime": "PT20M"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Malvek",
+      "item": "https://malvekconnect.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "SSH into a VPS from iPhone",
+      "item": "https://malvekconnect.com/ssh-vps-iphone.html"
+    }
+  ]
+}
+</script>
+<!-- seo:end -->
+<style>
+  :root {
+    --bg: #f4f9f4;
+    --fg: #0f1a14;
+    --muted: #4a5a51;
+    --accent: #2fbf71;
+    --card: #ffffff;
+    --border: #dbe6df;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1a14;
+      --fg: #eef5f0;
+      --muted: #a9bdb1;
+      --accent: #3fd684;
+      --card: #16241c;
+      --border: #24352b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 24px 96px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 28px;
+  }
+  .glyph {
+    width: 20px; height: 20px;
+    border-radius: 6px;
+    background: linear-gradient(160deg, #0f1a14, #1c2e22);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    font: 700 12px/1 monospace;
+  }
+  h1 {
+    font-size: 40px;
+    line-height: 1.15;
+    margin: 0 0 16px;
+    letter-spacing: -0.02em;
+  }
+  p.lead {
+    font-size: 18px;
+    color: var(--muted);
+    margin: 0 0 40px;
+    max-width: 52ch;
+  }
+  .features {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 48px;
+  }
+  .feature {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .feature h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+  }
+  .feature p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 56px;
+  }
+  .cta a {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border: 1px solid var(--border);
+    color: var(--fg);
+  }
+  .cta a.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #06130c;
+  }
+  footer {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    color: var(--muted);
+    font-size: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-between;
+  }
+  footer a { color: inherit; }
+</style>
+<style>
+  table { width:100%; border-collapse:collapse; margin:8px 0 40px; font-size:14px; }
+  th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:13px; }
+  h2 { font-size:20px; margin:40px 0 12px; }
+  .note { color:var(--muted); font-size:13px; }
+  a { color:var(--fg); }
+</style>
+<style>
+  pre { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:13px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.92em; }
+  ol li, ul li { margin-bottom:8px; }
+  .warn { border-left:3px solid var(--accent); padding:4px 0 4px 14px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="badge" href="index.html" style="text-decoration:none"><span class="glyph">&gt;_</span> Malvek</a>
+    <h1>How to SSH into a VPS from your iPhone</h1>
+    <p class="lead">
+      Make an SSH key on the phone, hand its public half to your cloud
+      provider when you create the server, connect, and lock the server
+      down. Written for DigitalOcean, Hetzner, Linode and Amazon EC2; other
+      providers work the same way.
+    </p>
+
+    <h2>1. Generate a key on the phone</h2>
+    <p>Do this before you create the server. Most providers ask for a
+      public key on the form that creates it, and a server that starts
+      with your key never needs a password sent by email.</p>
+    <p>This guide uses <a href="index.html">Malvek</a>, a free SSH and SFTP
+      app for iPhone, but the steps are similar in any SSH client.</p>
+    <ol>
+      <li>Open the <strong>Keys</strong> tab and tap <strong>Generate
+        key</strong> (or the <strong>+</strong> button if you already have
+        keys).</li>
+      <li>Give it a name you'll recognise later and tap
+        <strong>Generate</strong>. Malvek creates an Ed25519 key on the
+        phone. The private half stays in the iOS Keychain.</li>
+      <li>Tap <strong>Copy</strong> to copy the public key. It is a single
+        line starting with <code>ssh-ed25519</code>, and it is safe to
+        paste into a web form.</li>
+    </ol>
+
+    <h2>2. Give the public key to your provider</h2>
+    <p>Open your provider's control panel in a browser on the phone and
+      paste the key where it asks for one.</p>
+    <ul>
+      <li><strong>DigitalOcean:</strong> on the form that creates a
+        Droplet, find the <strong>Authentication</strong> section, choose
+        the <strong>SSH Keys</strong> tab and use <strong>Add SSH
+        Key</strong>. You can also add it ahead of time under
+        <strong>Settings → Security → SSH Keys</strong>.</li>
+      <li><strong>Hetzner Cloud:</strong> add it under <strong>SSH
+        key</strong> on the form that creates the server. If you create a
+        server without one, Hetzner emails you a root password
+        instead.</li>
+      <li><strong>Linode (Akamai Cloud):</strong> open the menu under your
+        username at the top right, choose <strong>SSH Keys</strong>, and
+        click <strong>Add an SSH Key</strong>. Then select the key when you
+        create the Linode.</li>
+      <li><strong>Amazon EC2:</strong> in the EC2 console, choose
+        <strong>Key Pairs</strong>, then <strong>Import key pair</strong>,
+        and paste the key into <strong>Public key contents</strong>. Pick
+        that key pair when you launch the instance.</li>
+    </ul>
+    <p class="warn">The key has to be chosen when the server is created.
+      On these providers a key you add to your account afterwards is not
+      copied onto servers that already exist. For an existing server, add
+      the key by hand as the
+      <a href="ssh-key-iphone.html">SSH key guide</a> describes.</p>
+
+    <h2>3. Find the address and the username</h2>
+    <p>Once the server is running, copy its public IP address from the
+      provider's control panel. The username depends on the provider and
+      the image:</p>
+    <table>
+      <tr><th>Provider</th><th>Username on a new server</th></tr>
+      <tr><td>DigitalOcean</td><td><code>root</code> on most images</td></tr>
+      <tr><td>Hetzner Cloud</td><td><code>root</code></td></tr>
+      <tr><td>Linode</td><td><code>root</code></td></tr>
+      <tr><td>Amazon EC2, Ubuntu image</td><td><code>ubuntu</code></td></tr>
+      <tr><td>Amazon EC2, Debian image</td><td><code>admin</code></td></tr>
+      <tr><td>Amazon EC2, Amazon Linux image</td><td><code>ec2-user</code></td></tr>
+    </table>
+    <p>For any other provider or image, check its documentation. A wrong
+      username is the most common reason a new server refuses a correct
+      key.</p>
+
+    <h2>4. Connect from your iPhone</h2>
+    <ol>
+      <li>Open the <strong>Hosts</strong> tab and tap <strong>+</strong>.</li>
+      <li>Give it a label, enter the IP address as the
+        <strong>Hostname</strong>, leave <strong>Port</strong> at 22, and
+        enter the <strong>Username</strong> from step 3.</li>
+      <li>Choose <strong>Private key</strong>, tap <strong>Saved
+        key</strong>, pick the key you generated, and tap
+        <strong>Save</strong>.</li>
+      <li>Tap the host to open a terminal.</li>
+      <li>The first time, Malvek shows the server's host key fingerprint
+        and asks whether to trust it, the same check the <code>ssh</code>
+        command makes. Tap <strong>Trust &amp; continue</strong>. If that
+        fingerprint ever changes later, you'll get a red warning.</li>
+    </ol>
+    <p>A server that has only just been created can take a few minutes before it accepts connections.</p>
+
+    <h2>5. Lock the server down</h2>
+    <p>Any server on a public address attracts a steady stream of password
+      guesses. These steps are for Ubuntu and Debian; the idea is
+      the same elsewhere.</p>
+    <p><strong>Create a user with sudo.</strong> If you signed in as
+      <code>root</code>, make an everyday account, here called
+      <code>alice</code>, and give it your key. If your provider already
+      signed you in as <code>ubuntu</code>, <code>admin</code> or
+      <code>ec2-user</code>, you have this already, so skip to the SSH
+      settings.</p>
+<pre><code>adduser alice
+adduser alice sudo
+mkdir -p /home/alice/.ssh
+cp /root/.ssh/authorized_keys /home/alice/.ssh/
+chown -R alice:alice /home/alice/.ssh
+chmod 700 /home/alice/.ssh
+chmod 600 /home/alice/.ssh/authorized_keys</code></pre>
+    <p>On Fedora and the Red Hat family the admin group is
+      <code>wheel</code>, not <code>sudo</code>.</p>
+    <p><strong>Test the new user before you change anything else.</strong>
+      Leave the root session open. On the <strong>Hosts</strong> tab, add
+      a second host with the same address and key and the new username,
+      connect, and run <code>sudo whoami</code>. It should print
+      <code>root</code>.</p>
+    <p><strong>Turn off root and password logins.</strong> As the new
+      user, open the SSH server's settings:</p>
+<pre><code>sudo nano /etc/ssh/sshd_config</code></pre>
+    <p>Set these two lines, removing any <code>#</code> in front of
+      them:</p>
+<pre><code>PermitRootLogin no
+PasswordAuthentication no</code></pre>
+    <p>Check the file, restart the SSH server, and confirm what it is
+      really using:</p>
+<pre><code>sudo sshd -t
+sudo systemctl restart ssh
+sudo sshd -T | grep -i -E 'permitrootlogin|passwordauthentication'</code></pre>
+    <p>The last command matters on Ubuntu. Its <code>sshd_config</code>
+      starts by including the files in
+      <code>/etc/ssh/sshd_config.d/</code>, and a setting in one of those
+      files wins over the main file. Some cloud images ship a file there
+      that sets <code>PasswordAuthentication</code>. If the output still
+      says <code>yes</code>, look in that folder and change it there. On
+      Fedora and the Red Hat family the service is called
+      <code>sshd</code>, not <code>ssh</code>.</p>
+    <p><strong>Turn on a firewall.</strong> <code>ufw</code> is Ubuntu's firewall tool, and it starts off
+      disabled. Allow SSH first, then turn it
+      on:</p>
+<pre><code>sudo ufw allow 22
+sudo ufw enable
+sudo ufw status</code></pre>
+    <p class="warn">Order matters. If you enable the firewall before
+      allowing port 22, you cut off your own connection.</p>
+    <p>Providers also have a firewall of their own that sits in front of
+      the server: Cloud Firewalls on DigitalOcean and Linode, Firewalls on
+      Hetzner, security groups on EC2. They filter traffic before it reaches the server, and DigitalOcean's
+      and Hetzner's block whatever no rule allows. A provider firewall
+      attached to your server needs an inbound rule for TCP port 22
+      too.</p>
+    <p><strong>Consider fail2ban.</strong> It bans an address after too
+      many failed sign-ins. With password logins off those guesses cannot
+      succeed anyway, but it keeps them out of your logs. On Ubuntu and
+      Debian:</p>
+<pre><code>sudo apt update
+sudo apt install fail2ban</code></pre>
+    <p>When everything works, delete the root host from the
+      <strong>Hosts</strong> tab. It can no longer sign in.</p>
+
+    <h2>Troubleshooting</h2>
+    <ul>
+      <li><strong>"Permission denied (publickey)" on a new
+        server:</strong> first check the username against step 3. Then
+        check the host is set to <strong>Private key</strong> with the
+        right saved key. If both are right, the key was probably added to
+        your provider account after the server was created, so the server
+        never received it. Recreate the server with the key selected, or
+        add the key by hand through the provider's web console.</li>
+      <li><strong>"Permission denied (publickey)" for the new
+        user:</strong> check that <code>/home/alice/.ssh</code> is
+        <code>700</code>, that <code>authorized_keys</code> is
+        <code>600</code>, and that both belong to the new user. The
+        <code>chown</code> line in step 5 is the one people miss.</li>
+      <li><strong>Timeout:</strong> something is dropping the connection
+        before it reaches the SSH server. Check the provider's firewall or
+        security group has an inbound rule for port 22, that
+        <code>ufw</code> allows it, and that the IP address is still the
+        server's.</li>
+      <li><strong>"Connection refused":</strong> the server is reachable
+        but the SSH server is not running or listens on another port. </li>
+      <li><strong>A red host key warning after you rebuilt the
+        server:</strong> a rebuilt server gets new host keys, often on the
+        same address. If you just rebuilt it, the change is expected. If
+        you did not, do not continue.</li>
+      <li><strong>You locked yourself out:</strong> use the provider's
+        web-based console to get back in and undo the last change.
+        DigitalOcean's Recovery Console is made for this and works even
+        when the SSH server has failed. Console logins usually need a password: the one
+        <code>adduser</code> asked you to set for the new user.</li>
+    </ul>
+
+    <div class="cta">
+      <a class="primary" href="https://apps.apple.com/app/id6795195137">Get Malvek on the App Store</a>
+      <a href="ssh-key-iphone.html">SSH key guide</a>
+      <a href="sftp-iphone-transfer-files.html">File transfer guide</a>
+      <a href="support.html">Support</a>
+    </div>
+
+    <footer>
+      <span>Malvek: free for 3 hosts, then $14.99 once</span>
+      <span><a href="privacy.html">Privacy Policy</a></span>
+    </footer>
+  </div>
+</body>
+</html>
