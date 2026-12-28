@@ -128,7 +128,7 @@
   <div class="wrap">
     <a class="back" href="index.html">&larr; Malvek</a>
     <h1>Support</h1>
-    <p class="updated">Malvek for iPhone and iPad &middot; covers version 1.0.11</p>
+    <p class="updated">Malvek for iPhone and iPad &middot; covers version 1.0.12</p>
 
     <div class="summary">
       <p><strong>Email <a href="mailto:support@malvekconnect.com">support@malvekconnect.com</a></strong>
@@ -166,8 +166,10 @@
         key."</strong>: the server was reached and turned the sign-in down.
         Usernames are case-sensitive. For a key, the public half has to be in
         <code>~/.ssh/authorized_keys</code> for that user on the server; the
-        <a href="ssh-key-iphone.html">SSH key guide</a> covers this. A wrong
-        verification code ends up here too.</li>
+        <a href="ssh-key-iphone.html">SSH key guide</a> covers this. From
+        1.0.12 a wrong password or verification code is asked for again
+        first, so you only see this after three tries or after tapping
+        <strong>Cancel</strong>.</li>
       <li><strong>"Connection rejected: the host key was not trusted."</strong>:
         you tapped <strong>Cancel</strong> on the host key prompt. See the
         next two questions.</li>
@@ -209,6 +211,17 @@
       server then asks again, the password was not accepted and you are
       prompted to type it. This works for hosts that sign in with a key as
       well as with a password.</p>
+
+    <h2>"The password for &hellip; was not accepted"</h2>
+    <p>From 1.0.12, when the server turns down a host's saved password,
+      Malvek asks you to type it instead of failing. You get three tries in
+      all, counting the saved one, the same as the <code>ssh</code> command.
+      If the password you type works, it replaces the saved one and the
+      terminal says so, so the next connection goes straight in.</p>
+    <p>On a two-factor server a mistyped code starts the sign-in over. Malvek
+      sends the saved password again for you and you only retype the code.
+      If that fails as well, it asks for the password too, since the server
+      does not say which of the two was wrong.</p>
 
     <h2>How do I reach a server behind a jump host (bastion)?</h2>
     <p>Save the jump host as an ordinary host first. Then edit the server
